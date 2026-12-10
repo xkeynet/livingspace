@@ -1,9 +1,10 @@
 'use strict';
 
 /* =========================================================
-   VÁCLAV BUCHTELÍK — SWIPE ENGINE
+   TIKBOO — SWIPE ENGINE
    PREVIOUS + CURRENT + NEXT
    INTERRUPTIBLE CINEMATIC MOTION
+   PHOTO ADAPTER FOR TIKBOO
    ========================================================= */
 
 (() => {
@@ -16,13 +17,13 @@
     flickVelocityPxMs: 0.20,
     velocitySmoothing: 0.38,
 
-    commitMinDurationMs: 420,
-    commitMaxDurationMs: 680,
-    commitDistanceDurationMs: 560,
+    commitMinDurationMs: 160,
+    commitMaxDurationMs: 280,
+    commitDistanceDurationMs: 280,
     commitVelocityInfluence: 0.18,
 
-    snapMinDurationMs: 260,
-    snapMaxDurationMs: 420,
+    snapMinDurationMs: 120,
+    snapMaxDurationMs: 200,
 
     cinematicPower: 4.2,
     cinematicTailStrength: 0.16,
@@ -63,7 +64,7 @@
      ========================================================= */
 
   const create = options => {
-    if (!options?.viewport) throw new Error('[VB Swipe] viewport is required.');
+    if (!options?.viewport) throw new Error('[Tikboo Photo Swipe] viewport is required.');
 
     const viewport = options.viewport;
     const exclude = typeof options.exclude === 'string' ? options.exclude : '';
@@ -869,5 +870,5 @@
      GLOBAL
      ========================================================= */
 
-  window.VBSwipe = Object.freeze({ create });
+  window.TikbooPhotoSwipe = Object.freeze({ create });
 })();
