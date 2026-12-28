@@ -5,61 +5,13 @@
 
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
   >
 
   <!-- =========================================================
        CRITICAL RENDER STYLES
        ========================================================= -->
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      width: 100%;
-      min-height: 100%;
-      margin: 0;
-      padding: 0;
-      background: #000000;
-      color-scheme: dark;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body {
-      width: 100%;
-      min-height: 100svh;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      background: #000000;
-      color: #ffffff;
-      font-family: "Barlow", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* MAIN must remain hidden until its initialization completes. */
-    .main-view:not(.is-visible) {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    /* HOME carousel must never render before its reveal state. */
-    .home-view:not(.is-carousel-visible) .home-carousel {
-      opacity: 0;
-    }
-
-    /* Menu remains hidden until explicitly opened. */
-    .main-view:not(.is-menu-visible) .main-menu {
-      visibility: hidden;
-      pointer-events: none;
-    }
-  </style>
+  <style>html,body{margin:0;background:#FAF9F6;color:#000;color-scheme:light}</style>
 
   <title>LIVINGSPACE</title>
 
@@ -94,7 +46,7 @@
     "@type": "Organization",
     "name": "LIVINGSPACE",
     "url": "https://livingspace.cz/",
-    "image": "https://livingspace.cz/assets/vb-og.png",
+    "image": "https://livingspace.cz/brand/favicon/ls-og.png",
     "description": "LIVINGSPACE je platforma nabízející nejrozsáhlejší světový výběr designového nábytku, elektroniky, osvětlení a vybavení pro venkovní prostory."
   }
   </script>
@@ -112,7 +64,7 @@
   >
 
   <meta property="og:url" content="https://livingspace.cz/">
-  <meta property="og:image" content="https://livingspace.cz/assets/vb-og.png">
+  <meta property="og:image" content="https://livingspace.cz/brand/favicon/ls-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="LIVINGSPACE">
@@ -131,7 +83,7 @@
 
   <meta
     name="twitter:image"
-    content="https://livingspace.cz/assets/vb-og.png"
+    content="https://livingspace.cz/brand/favicon/ls-og.png"
   >
 
   <meta
@@ -151,70 +103,70 @@
     rel="icon"
     type="image/png"
     sizes="16x16"
-    href="/assets/vb-16x16.png"
+    href="/brand/favicon/ls-16x16.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="32x32"
-    href="/assets/vb-32x32.png"
+    href="/brand/favicon/ls-32x32.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="48x48"
-    href="/assets/vb-48x48.png"
+    href="/brand/favicon/ls-48x48.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="64x64"
-    href="/assets/vb-64x64.png"
+    href="/brand/favicon/ls-64x64.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="128x128"
-    href="/assets/vb-128x128.png"
+    href="/brand/favicon/ls-128x128.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="192x192"
-    href="/assets/vb-192x192.png"
+    href="/brand/favicon/android-chrome-192x192.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="256x256"
-    href="/assets/vb-256x256.png"
+    href="/brand/favicon/ls-256x256.png"
   >
 
   <link
     rel="icon"
     type="image/png"
     sizes="512x512"
-    href="/assets/vb-512x512.png"
+    href="/brand/favicon/android-chrome-512x512.png"
   >
 
   <link
     rel="apple-touch-icon"
     sizes="180x180"
-    href="/assets/vb-180x180.png"
+    href="/brand/favicon/apple-touch-icon-180x180.png"
   >
 
   <!-- =========================================================
        BROWSER THEME
        ========================================================= -->
-  <meta name="theme-color" content="#000000">
-  <meta name="msapplication-TileColor" content="#000000">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="msapplication-TileColor" content="#FAF9F6">
+  <meta name="color-scheme" content="light">
 
   <!-- =========================================================
        BARLOW + BARLOW CONDENSED
@@ -235,44 +187,7 @@
     rel="stylesheet"
   >
 
-  <!-- =========================================================
-       PRELOAD
-       ========================================================= -->
-  <link
-    rel="preload"
-    href="/assets/vb-logo2.png"
-    as="image"
-    type="image/png"
-    fetchpriority="high"
-  >
-
-  <link
-    rel="preload"
-    href="/assets/icons/arrow-down.svg"
-    as="image"
-    type="image/svg+xml"
-  >
-
-  <link
-    rel="preload"
-    href="/assets/icons/arrow-left.svg"
-    as="image"
-    type="image/svg+xml"
-  >
-
-  <link
-    rel="preload"
-    href="/assets/icons/hamburger.svg"
-    as="image"
-    type="image/svg+xml"
-  >
-
-  <link
-    rel="preload"
-    href="/assets/icons/search.svg"
-    as="image"
-    type="image/svg+xml"
-  >
+  <link rel="preload" href="/brand/logo/logo-black.png" as="image">
 
   <!-- =========================================================
        GOOGLE ANALYTICS
@@ -303,29 +218,27 @@
        ========================================================= -->
   <link rel="stylesheet" href="/assets/css/home.css">
 
-  <!-- =========================================================
-       ICONICS CSS
-       ========================================================= -->
-  <link rel="stylesheet" href="/assets/css/iconics.css">
-
-  <!-- =========================================================
-       MEDIA 001 CSS — BOFFI / ON-OFF ST
-       ========================================================= -->
-  <link rel="stylesheet" href="/assets/css/media1.css">
-</head>
-
+  </head>
 <body>
-  <!-- =========================================================
-       MAIN IS CREATED AUTOMATICALLY BY main.js
-       ========================================================= -->
-
-  <script src="/assets/js/main.js" defer></script>
+  <header class="home-header">
+    <button class="home-control" id="home-back" type="button" aria-label="Zpět"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+    <a class="home-logo" href="/" aria-label="LIVINGSPACE – domů"><img src="/brand/logo/logo-black.png" alt="LIVINGSPACE"></a>
+    <button class="home-control" id="home-menu-toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="home-menu"><svg class="menu-open-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="menu-close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  </header>
+  <nav class="home-menu" id="home-menu" aria-label="Hlavní menu" hidden>
+    <button type="button" disabled>O NÁS</button>
+    <button type="button" disabled>HERALD</button>
+    <button type="button" disabled>PREMIUM</button>
+    <button type="button" disabled>SHOP</button>
+    <button type="button" disabled>KONTAKT</button>
+  </nav>
+  <main class="home-content" id="home-content" aria-label="Úvodní stránka"></main>
+  <nav class="home-bottom" aria-label="Spodní navigace">
+    <a class="home-control" href="/" aria-label="Domů" aria-current="page"><img src="/brand/icons/home.svg" alt=""></a>
+    <button class="home-control" type="button" aria-label="Vyhledávání" disabled><img src="/brand/icons/search.svg" alt=""></button>
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    <button class="home-control" type="button" aria-label="Uživatelský účet" disabled><img src="/brand/icons/user.svg" alt=""></button>
+  </nav>
   <script src="/assets/js/home.js" defer></script>
-  <script src="/assets/js/iconics.js" defer></script>
-
-  <!-- =========================================================
-       MEDIA 001 JS — BOFFI / ON-OFF ST
-       ========================================================= -->
-  <script src="/assets/js/media1.js" defer></script>
 </body>
 </html>
