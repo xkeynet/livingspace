@@ -4,6 +4,7 @@
   --home-ink:#000000;
   --home-header-height:64px;
   --home-bottom-height:48px;
+  --home-bottom-offset:-6px;
   --home-icon-size:24px;
   --home-search-stroke:2;
   --home-menu-stroke:2;
@@ -26,7 +27,7 @@ body {margin:0;background:var(--home-bg);color:var(--home-ink);font-family:Barlo
 .home-control:focus-visible,.home-logo:focus-visible {outline:2px solid #0046FC;outline-offset:2px}
 #home-menu-toggle .menu-close-icon,#home-menu-toggle[aria-expanded=true] .menu-open-icon {display:none}
 #home-menu-toggle[aria-expanded=true] .menu-close-icon {display:block}
-.home-bottom {bottom:0;height:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));padding:0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));grid-template-columns:repeat(3,44px);justify-content:space-between;border-top:var(--home-line)}
+.home-bottom {bottom:var(--home-bottom-offset);height:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));padding:0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));grid-template-columns:repeat(3,44px);justify-content:space-between;border-top:var(--home-line)}
 .home-bottom>:first-child {justify-self:start}
 .home-bottom>:last-child {justify-self:end}
 .home-content {min-height:100vh;min-height:100dvh;padding-top:calc(var(--home-header-height) + env(safe-area-inset-top));padding-bottom:calc(var(--home-bottom-height) + env(safe-area-inset-bottom))}
