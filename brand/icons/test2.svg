@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="137"
+     height="64"
+     viewBox="0 0 3288 1536"
+     preserveAspectRatio="xMidYMid meet">
+  <path fill="#B946FF" d="M172 160H3116V1184L2924 1376H364L172 1184Z"/>
+  <g fill="#FFFFFF">
+    <path transform="translate(236 224)" d="M0 0H576V256H256V320H576V896H0V640H320V576H0Z"/>
+    <path transform="translate(876 224)" d="M0 0H256V320H320V0H576V416H512V480H576V896H320V576H256V896H0Z"/>
+    <path transform="translate(1516 224)" d="M0 0H256V896H0Z"/>
+    <path transform="translate(1836 224)" d="M0 0H576V576H256V640H576V896H0V320H320V256H0Z"/>
+    <path transform="translate(2476 224)" d="M0 0H576V576H256V640H576V896H0V320H320V256H0Z"/>
+  </g>
+</svg>
