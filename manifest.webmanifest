@@ -1,1 +1,37 @@
-
+{
+  "id": "/",
+  "name": "LIVINGSPACE",
+  "short_name": "LIVINGSPACE",
+  "description": "LIVINGSPACE je zpravodajská platforma zaměřená na bydlení, architekturu, design a moderní technologie.",
+  "lang": "cs-CZ",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "categories": [
+    "news",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/brand/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
