@@ -3,9 +3,11 @@
   width="24"
   height="24"
   viewBox="0 0 24 24"
-  fill="#000000"
+  fill="none"
+  stroke="#000000"
+  stroke-width="2"
+  stroke-linecap="butt"
+  stroke-linejoin="miter"
 >
-  <path
-    d="M10.5 10.5V0.75H13.5V10.5H23.25V13.5H13.5V23.25H10.5V13.5H0.75V10.5Z"
-  />
+  <path d="M12 0.75V23.25M0.75 12H23.25"/>
 </svg>
