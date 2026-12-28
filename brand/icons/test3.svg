@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 3000 3000">
+  <path fill="#2CFF05" d="
+    M 900 150
+    H 2700 V 1350
+    H 2550 V 1500
+    H 2400 V 1650
+    H 2250 V 1800
+    H 2100 V 1950
+    H 1950 V 2100
+    H 1800 V 2250
+    H 1350 V 2400
+    H 1200 V 2550
+    H 1050 V 2700
+    H 900 V 2850
+    H 750 V 2250
+    H 300 V 750
+    H 450 V 600
+    H 600 V 450
+    H 750 V 300
+    H 900 Z
+  "/>
+  <rect x="1410" y="900" width="300" height="300" fill="#000000"/>
+  <rect x="2040" y="900" width="300" height="300" fill="#000000"/>
+</svg>
