@@ -1,0 +1,18 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 2600 2600"
+>
+  <g transform="translate(10 22)">
+    <path
+      fill="#2CFF05"
+      fill-rule="evenodd"
+      d="M 837 211 H 1743 L 2067 535 V 1062 H 2282 L 2391 1171 V 1341 L 2182 1550 L 2407 1956 L 2230 2133 H 1909 L 1697 2345 H 883 L 671 2133 H 350 L 173 1956 L 398 1550 L 189 1341 V 1171 L 298 1062 H 513 V 535 Z"
+    />
+    <path
+      fill="#000000"
+      d="M 1214 760 H 1404 V 1242 H 1214 Z M 1626 760 H 1816 V 1242 H 1626 Z"
+    />
+  </g>
+</svg>
