@@ -93,6 +93,12 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    let cookieChoice = null;
+    try { cookieChoice = localStorage.getItem('livingspace_cookie_consent'); } catch {}
+    gtag('consent', 'default', {
+      analytics_storage: cookieChoice === 'accept_all' ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
     gtag('js', new Date());
     gtag('config', 'G-ZL8N7FS7NT');
   </script>
@@ -107,6 +113,7 @@
   <link rel="preload" href="/brand/logo/logo-black.png" as="image">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/css/cookie-consent.css">
 </head>
 
 <body>
@@ -141,6 +148,45 @@
     <button class="home-control" type="button" aria-label="Vytvořit příspěvek" disabled><img src="/brand/icons/plus2.svg" alt=""></button>
     <a class="home-control" href="/user/register/register.html" aria-label="Uživatelský účet"><img src="/brand/icons/user.svg" alt=""></a>
   </nav>
+  <div class="cookie-backdrop" id="cookieBackdrop" hidden></div>
+  <section
+    class="cookie-sheet"
+    id="cookieSheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cookieSheetTitle"
+    aria-describedby="cookieSheetText"
+    data-nosnippet
+  >
+    <div class="cookie-sheet__content">
+      <h1 class="cookie-sheet__title" id="cookieSheetTitle">
+        Povolit soubory cookie od LIVINGSPACE?
+      </h1>
+
+      <p class="cookie-sheet__text" id="cookieSheetText">
+        LIVINGSPACE používá soubory cookie a podobné technologie k poskytování, zlepšování, ochraně a analyzování našich služeb. Nezbytné soubory cookie jsou nutné ke správnému fungování naší stránky. Zvolením možnosti „Povolit“ nám umožníte používat volitelné soubory cookie k dalším účelům, jako je měření účinnosti a relevantnosti reklam, včetně personalizovaných reklam na livingspace.cz v závislosti na vašem nastavení. Soubory cookie nám také umožňují například lépe měřit výkonnost našich reklamních kampaní mimo livingspace.cz. Více informací o tom, jak používáme soubory cookie a spravujeme vaše volby, najdete v našich <a href="/legal/cookies.html" class="cookie-sheet__link">pravidlech souborů cookie</a>.
+      </p>
+
+      <div class="cookie-sheet__actions">
+        <button
+          class="cookie-sheet__button cookie-sheet__button--decline"
+          id="declineOptionalBtn"
+          type="button"
+        >
+          Odmítnout
+        </button>
+
+        <button
+          class="cookie-sheet__button cookie-sheet__button--accept"
+          id="acceptAllBtn"
+          type="button"
+        >
+          Povolit
+        </button>
+      </div>
+    </div>
+  </section>
+  <script src="/assets/js/cookie-consent.js" defer></script>
   <script src="/assets/js/home.js" defer></script>
 </body>
 </html>

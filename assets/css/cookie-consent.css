@@ -1,1 +1,428 @@
+/* =========================================================
+   LIVINGSPACE COOKIE CONSENT
+   Responsive Navigation-Anchored Sheet
+   ========================================================= */
 
+:root {
+  --cookieSheetPadX: 18px;
+  --cookieSheetPadTop: 22px;
+  --cookieSheetPadBottom: 22px;
+  --cookieSheetButtonGap: 8px;
+  --cookieSheetButtonHeight: 44px;
+  --cookieSheetBackground: #242424;
+
+  --cookieSheetNavOffset: calc(
+    var(--home-bottom-height, 48px) +
+    env(safe-area-inset-bottom, 0px) - 6px
+  );
+
+  /* =======================================================
+     PIXEL POSITION CONTROLS
+     ======================================================= */
+
+  --cookieTitleOffsetY: 0px;
+  --cookieTextOffsetY: 0px;
+  --cookieButtonsOffsetY: 16px;
+}
+
+/* =========================================================
+   ROOT BACKGROUND CLEANUP
+   ========================================================= */
+
+html:has(.cookie-sheet.is-visible:not(.is-closing)),
+body:has(.cookie-sheet.is-visible:not(.is-closing)) {
+  background: var(--cookieSheetBackground) !important;
+}
+
+/* =========================================================
+   COOKIE CONSENT — NAVIGATION VISIBILITY
+   ========================================================= */
+
+body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom {
+  z-index: 999998;
+  background: var(--cookieSheetBackground) !important;
+  pointer-events: none;
+}
+
+body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom * {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom::before,
+body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom::after {
+  background: var(--cookieSheetBackground) !important;
+}
+
+/* =========================================================
+   COOKIE CONSENT — BOTTOM BACKGROUND
+   ========================================================= */
+
+body:has(.cookie-sheet.is-visible:not(.is-closing))::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--cookieSheetNavOffset);
+  background: var(--cookieSheetBackground);
+  z-index: 999998;
+  pointer-events: auto;
+}
+
+/* =========================================================
+   LIVINGSPACE COOKIE SHEET
+   ========================================================= */
+
+.cookie-sheet {
+  position: fixed;
+
+  left: 0;
+  right: 0;
+  bottom: var(--cookieSheetNavOffset);
+
+  width: 100%;
+  height: auto;
+
+  max-height: calc(
+    100vh -
+    var(--cookieSheetNavOffset) -
+    env(safe-area-inset-top, 0px) -
+    12px
+  );
+
+  max-height: calc(
+    100dvh -
+    var(--cookieSheetNavOffset) -
+    env(safe-area-inset-top, 0px) -
+    12px
+  );
+
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--cookieSheetBackground);
+  color: #ffffff;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  overflow: hidden;
+
+  z-index: 999999;
+
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate3d(
+    0,
+    calc(100% + var(--cookieSheetNavOffset)),
+    0
+  );
+
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.cookie-sheet.is-visible {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+/* =========================================================
+   INSTANT DISMISSAL
+   ========================================================= */
+
+.cookie-sheet.is-closing {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+/* =========================================================
+   COOKIE SHEET CONTENT
+   ========================================================= */
+
+.cookie-sheet__content {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  box-sizing: border-box;
+
+  margin: 0;
+  padding:
+    var(--cookieSheetPadTop)
+    var(--cookieSheetPadX)
+    var(--cookieSheetPadBottom);
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+
+  overflow: hidden;
+}
+
+.cookie-sheet__title {
+  width: 100%;
+
+  flex: 0 0 auto;
+
+  margin: 0 0 12px;
+  padding: 0;
+
+  color: #FFFFFF;
+
+  font-family: inherit;
+  font-size: clamp(17px, 4.6vw, 21px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+
+  text-align: center;
+  text-transform: none;
+
+  transform: translate3d(
+    0,
+    var(--cookieTitleOffsetY),
+    0
+  );
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.cookie-sheet__text {
+  width: 100%;
+  min-height: 0;
+
+  flex: 1 1 auto;
+
+  margin: 0 0 10px;
+  padding: 0;
+
+  color: #FFFFFF;
+
+  font-family: inherit;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: 0;
+
+  text-align: center;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  -webkit-overflow-scrolling: touch;
+
+  transform: translate3d(
+    0,
+    var(--cookieTextOffsetY),
+    0
+  );
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.cookie-sheet__link {
+  position: relative;
+  z-index: 10;
+
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+
+  -webkit-tap-highlight-color: rgba(255, 255, 255, .22);
+  -webkit-touch-callout: default;
+}
+
+.cookie-sheet__link:visited {
+  color: #ffffff;
+}
+
+.cookie-sheet__link:active {
+  opacity: .72;
+}
+
+/* =========================================================
+   COOKIE SHEET ACTIONS
+   ========================================================= */
+
+.cookie-sheet__actions {
+  width: 100%;
+
+  flex: 0 0 auto;
+
+  margin-top: var(--cookieButtonsOffsetY);
+  padding-top: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: var(--cookieSheetButtonGap);
+}
+
+.cookie-sheet__button {
+  appearance: none;
+  -webkit-appearance: none;
+
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--cookieSheetButtonHeight);
+  height: auto;
+
+  margin: 0;
+  padding: 8px 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #FFFFFF;
+  color: #000000;
+
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: clamp(13.5px, 3.4vw, 15px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+
+  text-align: center;
+  white-space: normal;
+
+  cursor: pointer;
+  touch-action: manipulation;
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+
+  user-select: none;
+
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.cookie-sheet__button:active {
+  transform: translate3d(0, 0, 0) scale(.985);
+}
+
+.cookie-sheet__button:disabled {
+  pointer-events: none;
+  opacity: .65;
+}
+
+.cookie-sheet__button--decline,
+.cookie-sheet__button--accept {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* =========================================================
+   COOKIE SHEET — SMALL DEVICES
+   ========================================================= */
+
+@media (max-width: 390px) {
+  .cookie-sheet__content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .cookie-sheet__title {
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .cookie-sheet__text {
+    font-size: 11px;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .cookie-sheet__actions {
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .cookie-sheet__button {
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   COOKIE SHEET — SHORT VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 600px) {
+  .cookie-sheet__content {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .cookie-sheet__title {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .cookie-sheet__text {
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .cookie-sheet__actions {
+    margin-top: 10px;
+    padding-top: 0;
+  }
+
+  .cookie-sheet__button {
+    min-height: 44px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-sheet {
+    transition-duration: 1ms !important;
+  }
+}
+
+.cookie-sheet { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.cookie-backdrop {position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999997;}
+.cookie-backdrop[hidden] {display:none;}
+.cookie-sheet__button:focus-visible {outline:2px solid #fff;outline-offset:3px;}
