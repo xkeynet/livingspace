@@ -8,7 +8,8 @@
 
   --home-bg:#FAF9F6;                                 /* BARVA POZADÍ */
   --home-ink:#000000;                                /* BARVA TEXTU A IKON */
-  --home-font:Barlow, Arial, sans-serif;             /* HLAVNÍ PÍSMO */
+  --home-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; /* SYSTÉMOVÉ PÍSMO */
+  --home-menu-font:Barlow,Arial,sans-serif; /* PÍSMO POUZE PRO MENU */
   --home-line:1px solid rgba(0,0,0,.16);             /* ODDĚLOVACÍ LINKA */
 
   /* =========================================================
@@ -384,7 +385,7 @@ body {
   background:none;
   border:0;
   color:var(--home-ink);
-  font:var(--home-panel-font-weight) var(--home-panel-font-size)/1.4 var(--home-font);
+  font:var(--home-panel-font-weight) var(--home-panel-font-size)/1.4 var(--home-menu-font);
   letter-spacing:var(--home-panel-letter-spacing);
   padding:var(--home-panel-item-pad-y) 0;
   opacity:1;
