@@ -2,76 +2,105 @@
    LIVINGSPACE — HOME / ROOT / PIXEL POSITION CONTROLS
    ========================================================= */
 :root {
-  /* BARVY A TYPOGRAFIE */
-  --home-bg: #FAF9F6;
-  --home-ink: #000000;
-  --home-font: Barlow, Arial, sans-serif;
-  --home-line: 1px solid rgba(0,0,0,.16);
+  /* =========================================================
+     BARVY A TYPOGRAFIE
+     ========================================================= */
 
-  /* HORNÍ NAVBAR — SAFE AREA A ROZMĚRY */
-  --home-header-height: 64px;
-  --home-header-pad-x: 12px;
-  --home-control-box: 44px;
+  --home-bg:#FAF9F6;                                 /* BARVA POZADÍ */
+  --home-ink:#000000;                                /* BARVA TEXTU A IKON */
+  --home-font:Barlow, Arial, sans-serif;             /* HLAVNÍ PÍSMO */
+  --home-line:1px solid rgba(0,0,0,.16);             /* ODDĚLOVACÍ LINKA */
 
-  /* LOGO — ROZMĚRY A POLOHA */
-  --home-logo-width: 220px;
-  --home-logo-height: 44px;
-  --home-logo-x: 0px;
-  --home-logo-y: 0px;
+  /* =========================================================
+     HORNÍ NAVBAR — SAFE AREA A ROZMĚRY
+     ========================================================= */
 
-  /* SEARCH — ROZMĚRY, TLOUŠŤKA A POLOHA */
-  --home-icon-size: 24px;
-  --home-search-width: var(--home-icon-size);
-  --home-search-height: var(--home-icon-size);
-  --home-search-stroke: 2;
-  --home-search-x: 0px;
-  --home-search-y: 0px;
+  --home-header-height:64px;                         /* VÝŠKA HORNÍHO NAVBARU */
+  --home-header-pad-x:12px;                          /* BOČNÍ ODSAZENÍ HORNÍHO NAVBARU */
+  --home-control-box:44px;                           /* VELIKOST KLIKACÍ PLOCHY */
 
-  /* HAMBURGER — ROZMĚRY, TLOUŠŤKA A POLOHA */
-  --home-menu-width: 32px;
-  --home-menu-height: 24px;
-  --home-menu-stroke: 2;
-  --home-menu-x: 0px;
-  --home-menu-y: 0px;
-  --home-menu-duration: 340ms;
-  --home-menu-easing: cubic-bezier(.22,1,.36,1);
-  --home-menu-cross-scale: .68;
+  /* =========================================================
+     LOGO — ROZMĚRY A POLOHA
+     ========================================================= */
 
-  /* SPODNÍ NAVBAR — SAFE AREA A ROZMĚRY */
-  --home-bottom-height: 48px;
-  --home-bottom-offset: -6px;
-  --home-bottom-pad-x: 36px;
-  --home-bottom-line-y: 5px;
-  --home-bottom-icon-size: 26px;
+  --logoSize:220px;                                  /* VELIKOST LOGA: VĚTŠÍ ČÍSLO = VĚTŠÍ LOGO */
+  --logoX:0px;                                       /* POSUN LOGA: - = DOLEVA / + = DOPRAVA */
+  --logoY:0px;                                       /* POSUN LOGA: - = NAHORU / + = DOLŮ */
 
-  /* HOME — ROZMĚRY A POLOHA */
-  --home-nav-home-width: var(--home-bottom-icon-size);
-  --home-nav-home-height: var(--home-bottom-icon-size);
-  --home-nav-home-x: 0px;
-  --home-nav-home-y: 0px;
+  /* =========================================================
+     SEARCH — ROZMĚRY, TLOUŠŤKA A POLOHA
+     ========================================================= */
 
-  /* PLUS — ROZMĚRY A POLOHA */
-  --home-nav-plus-width: var(--home-bottom-icon-size);
-  --home-nav-plus-height: var(--home-bottom-icon-size);
-  --home-nav-plus-x: 0px;
-  --home-nav-plus-y: 0px;
+  --home-icon-size:24px;                             /* VÝCHOZÍ VELIKOST IKON */
+  --home-search-width:var(--home-icon-size);         /* ŠÍŘKA LUPY */
+  --home-search-height:var(--home-icon-size);        /* VÝŠKA LUPY */
+  --home-search-stroke:2;                            /* TLOUŠŤKA ČÁRY LUPY */
+  --home-search-x:0px;                               /* POSUN LUPY: - = DOLEVA / + = DOPRAVA */
+  --home-search-y:0px;                               /* POSUN LUPY: - = NAHORU / + = DOLŮ */
 
-  /* USER — ROZMĚRY A POLOHA */
-  --home-nav-user-width: var(--home-bottom-icon-size);
-  --home-nav-user-height: var(--home-bottom-icon-size);
-  --home-nav-user-x: 0px;
-  --home-nav-user-y: 0px;
+  /* =========================================================
+     HAMBURGER — ROZMĚRY, TLOUŠŤKA A POLOHA
+     ========================================================= */
 
-  /* ROZBALOVACÍ MENU — ROZMĚRY A TYPOGRAFIE */
-  --home-panel-width: 75vw;
-  --home-panel-max-width: 360px;
-  --home-panel-pad-x: 20px;
-  --home-panel-pad-y: 16px;
-  --home-panel-item-height: 48px;
-  --home-panel-item-pad-y: 12px;
-  --home-panel-font-size: 15px;
-  --home-panel-font-weight: 500;
-  --home-panel-letter-spacing: .08em;
+  --home-menu-width:32px;                            /* ŠÍŘKA HAMBURGERU */
+  --home-menu-height:24px;                           /* VÝŠKA HAMBURGERU */
+  --home-menu-stroke:2;                              /* TLOUŠŤKA ČAR HAMBURGERU */
+  --home-menu-x:0px;                                 /* POSUN HAMBURGERU: - = DOLEVA / + = DOPRAVA */
+  --home-menu-y:0px;                                 /* POSUN HAMBURGERU: - = NAHORU / + = DOLŮ */
+  --home-menu-duration:340ms;                        /* DOBA ANIMACE */
+  --home-menu-easing:cubic-bezier(.22,1,.36,1);      /* PRŮBĚH ANIMACE */
+  --home-menu-cross-scale:.68;                       /* ZKRÁCENÍ ČAR PŘI OTEVŘENÍ */
+
+  /* =========================================================
+     SPODNÍ NAVBAR — SAFE AREA A ROZMĚRY
+     ========================================================= */
+
+  --home-bottom-height:48px;                         /* VÝŠKA SPODNÍHO NAVBARU */
+  --home-bottom-offset:-6px;                         /* POSUN NAVBARU: - = DOLŮ / + = NAHORU */
+  --home-bottom-pad-x:36px;                          /* BOČNÍ ODSAZENÍ SPODNÍHO NAVBARU */
+  --home-bottom-line-y:5px;                          /* POSUN LINKY: - = NAHORU / + = DOLŮ */
+  --home-bottom-icon-size:26px;                      /* VÝCHOZÍ VELIKOST SPODNÍCH IKON */
+
+  /* =========================================================
+     HOME — ROZMĚRY A POLOHA
+     ========================================================= */
+
+  --home-nav-home-width:var(--home-bottom-icon-size);/* ŠÍŘKA IKONY HOME */
+  --home-nav-home-height:var(--home-bottom-icon-size);/* VÝŠKA IKONY HOME */
+  --home-nav-home-x:0px;                             /* POSUN HOME: - = DOLEVA / + = DOPRAVA */
+  --home-nav-home-y:0px;                             /* POSUN HOME: - = NAHORU / + = DOLŮ */
+
+  /* =========================================================
+     PLUS — ROZMĚRY A POLOHA
+     ========================================================= */
+
+  --home-nav-plus-width:var(--home-bottom-icon-size);/* ŠÍŘKA IKONY PLUS */
+  --home-nav-plus-height:var(--home-bottom-icon-size);/* VÝŠKA IKONY PLUS */
+  --home-nav-plus-x:0px;                             /* POSUN PLUS: - = DOLEVA / + = DOPRAVA */
+  --home-nav-plus-y:0px;                             /* POSUN PLUS: - = NAHORU / + = DOLŮ */
+
+  /* =========================================================
+     USER — ROZMĚRY A POLOHA
+     ========================================================= */
+
+  --home-nav-user-width:var(--home-bottom-icon-size);/* ŠÍŘKA IKONY USER */
+  --home-nav-user-height:var(--home-bottom-icon-size);/* VÝŠKA IKONY USER */
+  --home-nav-user-x:0px;                             /* POSUN USER: - = DOLEVA / + = DOPRAVA */
+  --home-nav-user-y:0px;                             /* POSUN USER: - = NAHORU / + = DOLŮ */
+
+  /* =========================================================
+     ROZBALOVACÍ MENU — ROZMĚRY A TYPOGRAFIE
+     ========================================================= */
+
+  --home-panel-width:75vw;                           /* ŠÍŘKA MENU VŮČI DISPLEJI */
+  --home-panel-max-width:360px;                      /* MAXIMÁLNÍ ŠÍŘKA MENU */
+  --home-panel-pad-x:20px;                           /* VNITŘNÍ ODSAZENÍ MENU VLEVO / VPRAVO */
+  --home-panel-pad-y:16px;                           /* VNITŘNÍ ODSAZENÍ MENU NAHOŘE / DOLE */
+  --home-panel-item-height:48px;                     /* MINIMÁLNÍ VÝŠKA POLOŽKY */
+  --home-panel-item-pad-y:12px;                      /* SVISLÉ ODSAZENÍ TEXTU POLOŽKY */
+  --home-panel-font-size:15px;                       /* VELIKOST TEXTU MENU */
+  --home-panel-font-weight:500;                      /* TLOUŠŤKA TEXTU MENU */
+  --home-panel-letter-spacing:.08em;                 /* MEZERY MEZI PÍSMENY */
 }
 
 /* PIXELOVÉ POSUNY: X záporné = doleva, kladné = doprava.
@@ -83,18 +112,18 @@
    ========================================================= */
 
 *,*::before,*::after {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
 html {
-  color-scheme: light;
+  color-scheme:light;
 }
 
 body {
-  margin: 0;
-  background: var(--home-bg);
-  color: var(--home-ink);
-  font-family: var(--home-font);
+  margin:0;
+  background:var(--home-bg);
+  color:var(--home-ink);
+  font-family:var(--home-font);
 }
 
 /* =========================================================
@@ -102,13 +131,13 @@ body {
    ========================================================= */
 
 .home-header,.home-bottom {
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 20;
-  background: var(--home-bg);
-  display: grid;
-  align-items: center;
+  position:fixed;
+  left:0;
+  right:0;
+  z-index:20;
+  background:var(--home-bg);
+  display:grid;
+  align-items:center;
 }
 
 /* =========================================================
@@ -116,11 +145,11 @@ body {
    ========================================================= */
 
 .home-header {
-  top: 0;
-  padding: env(safe-area-inset-top) max(var(--home-header-pad-x),env(safe-area-inset-right)) 0 max(var(--home-header-pad-x),env(safe-area-inset-left));
-  height: calc(var(--home-header-height) + env(safe-area-inset-top));
-  grid-template-columns: var(--home-control-box) minmax(0,1fr) var(--home-control-box);
-  border-bottom: var(--home-line);
+  top:0;
+  padding:env(safe-area-inset-top) max(var(--home-header-pad-x),env(safe-area-inset-right)) 0 max(var(--home-header-pad-x),env(safe-area-inset-left));
+  height:calc(var(--home-header-height) + env(safe-area-inset-top));
+  grid-template-columns:var(--home-control-box) minmax(0,1fr) var(--home-control-box);
+  border-bottom:var(--home-line);
 }
 
 /* =========================================================
@@ -128,21 +157,21 @@ body {
    ========================================================= */
 
 .home-logo {
-  justify-self: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  width: 100%;
-  max-width: var(--home-logo-width);
+  justify-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  width:100%;
+  max-width:var(--logoSize);
 }
 
 .home-logo img {
-  display: block;
-  width: 100%;
-  height: var(--home-logo-height);
-  object-fit: contain;
-  transform: translate(var(--home-logo-x),var(--home-logo-y));
+  display:block;
+  width:100%;
+  height:auto;             /* AUTOMATICKÁ VÝŠKA PODLE ORIGINÁLNÍHO POMĚRU LOGA */
+  object-fit:contain;
+  transform:translate(var(--logoX), var(--logoY)); /* DOLEVA/DOPRAVA + NAHORU/DOLŮ */
 }
 
 /* =========================================================
@@ -150,58 +179,58 @@ body {
    ========================================================= */
 
 .home-control {
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: var(--home-control-box);
-  height: var(--home-control-box);
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--home-ink);
-  cursor: pointer;
-  text-decoration: none;
+  display:grid;
+  place-items:center;
+  justify-self:center;
+  width:var(--home-control-box);
+  height:var(--home-control-box);
+  border:0;
+  padding:0;
+  background:transparent;
+  color:var(--home-ink);
+  cursor:pointer;
+  text-decoration:none;
 }
 
 .home-control img,.home-control svg {
-  width: var(--home-icon-size);
-  height: var(--home-icon-size);
-  display: block;
+  width:var(--home-icon-size);
+  height:var(--home-icon-size);
+  display:block;
 }
 
 .home-control img {
-  filter: brightness(0);
+  filter:brightness(0);
 }
 
 .home-control svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:butt;
+  stroke-linejoin:miter;
 }
 
 .home-control:disabled {
-  opacity: 1;
-  cursor: default;
+  opacity:1;
+  cursor:default;
 }
 
 .home-control:focus-visible,.home-logo:focus-visible {
-  outline: 2px solid #0046FC;
-  outline-offset: 2px;
+  outline:2px solid #0046FC;
+  outline-offset:2px;
 }
 
 .home-control,.home-logo,.home-menu button {
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color:transparent;
 }
 
 .home-control:active,.home-menu button:active {
-  background: transparent;
-  box-shadow: none;
+  background:transparent;
+  box-shadow:none;
 }
 
 .home-control:focus:not(:focus-visible),.home-logo:focus:not(:focus-visible),.home-menu button:focus:not(:focus-visible) {
-  outline: none;
+  outline:none;
 }
 
 /* =========================================================
@@ -209,10 +238,10 @@ body {
    ========================================================= */
 
 #home-search svg {
-  width: var(--home-search-width);
-  height: var(--home-search-height);
-  stroke-width: var(--home-search-stroke);
-  transform: translate(var(--home-search-x),var(--home-search-y));
+  width:var(--home-search-width);
+  height:var(--home-search-height);
+  stroke-width:var(--home-search-stroke);
+  transform:translate(var(--home-search-x),var(--home-search-y));
 }
 
 /* =========================================================
@@ -220,31 +249,31 @@ body {
    ========================================================= */
 
 #home-menu-toggle .home-menu-glyph {
-  width: var(--home-menu-width);
-  height: var(--home-menu-height);
-  overflow: visible;
-  transform: translate(var(--home-menu-x),var(--home-menu-y));
+  width:var(--home-menu-width);
+  height:var(--home-menu-height);
+  overflow:visible;
+  transform:translate(var(--home-menu-x),var(--home-menu-y));
 }
 
 #home-menu-toggle .menu-line {
-  transform-box: view-box;
-  transition: transform var(--home-menu-duration) var(--home-menu-easing);
+  transform-box:view-box;
+  transition:transform var(--home-menu-duration) var(--home-menu-easing);
 }
 
 #home-menu-toggle .menu-line-top {
-  transform-origin: 16px 8px;
+  transform-origin:16px 8px;
 }
 
 #home-menu-toggle .menu-line-bottom {
-  transform-origin: 16px 16px;
+  transform-origin:16px 16px;
 }
 
 #home-menu-toggle[aria-expanded=true] .menu-line-top {
-  transform: translateY(4px) rotate(45deg) scaleX(var(--home-menu-cross-scale));
+  transform:translateY(4px) rotate(45deg) scaleX(var(--home-menu-cross-scale));
 }
 
 #home-menu-toggle[aria-expanded=true] .menu-line-bottom {
-  transform: translateY(-4px) rotate(-45deg) scaleX(var(--home-menu-cross-scale));
+  transform:translateY(-4px) rotate(-45deg) scaleX(var(--home-menu-cross-scale));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,7 +283,7 @@ body {
 }
 
 #home-menu-toggle svg {
-  stroke-width: var(--home-menu-stroke);
+  stroke-width:var(--home-menu-stroke);
 }
 
 /* =========================================================
@@ -262,56 +291,56 @@ body {
    ========================================================= */
 
 .home-bottom {
-  bottom: var(--home-bottom-offset);
-  height: calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
-  padding: 0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));
-  grid-template-columns: repeat(3,var(--home-control-box));
-  justify-content: space-between;
-  border-top: 1px solid transparent;
+  bottom:var(--home-bottom-offset);
+  height:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
+  padding:0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));
+  grid-template-columns:repeat(3,var(--home-control-box));
+  justify-content:space-between;
+  border-top:1px solid transparent;
 }
 
 .home-bottom::before {
-  content: "";
-  position: absolute;
-  top: var(--home-bottom-line-y);
-  left: 0;
-  right: 0;
-  border-top: var(--home-line);
-  pointer-events: none;
+  content:"";
+  position:absolute;
+  top:var(--home-bottom-line-y);
+  left:0;
+  right:0;
+  border-top:var(--home-line);
+  pointer-events:none;
 }
 
 .home-bottom>:first-child {
-  justify-self: start;
+  justify-self:start;
 }
 
 .home-bottom>:last-child {
-  justify-self: end;
+  justify-self:end;
 }
 
 .home-bottom .home-control img {
-  width: var(--home-bottom-icon-size);
-  height: var(--home-bottom-icon-size);
+  width:var(--home-bottom-icon-size);
+  height:var(--home-bottom-icon-size);
 }
 
 /* HOME — samostatná velikost a pixelový posun */
 .home-bottom > .home-control:first-child img {
-  width: var(--home-nav-home-width);
-  height: var(--home-nav-home-height);
-  transform: translate(var(--home-nav-home-x), var(--home-nav-home-y));
+  width:var(--home-nav-home-width);
+  height:var(--home-nav-home-height);
+  transform:translate(var(--home-nav-home-x), var(--home-nav-home-y));
 }
 
 /* PLUS — samostatná velikost a pixelový posun */
 .home-bottom > .home-control:nth-child(2) img {
-  width: var(--home-nav-plus-width);
-  height: var(--home-nav-plus-height);
-  transform: translate(var(--home-nav-plus-x), var(--home-nav-plus-y));
+  width:var(--home-nav-plus-width);
+  height:var(--home-nav-plus-height);
+  transform:translate(var(--home-nav-plus-x), var(--home-nav-plus-y));
 }
 
 /* USER — samostatná velikost a pixelový posun */
 .home-bottom > .home-control:last-child img {
-  width: var(--home-nav-user-width);
-  height: var(--home-nav-user-height);
-  transform: translate(var(--home-nav-user-x), var(--home-nav-user-y));
+  width:var(--home-nav-user-width);
+  height:var(--home-nav-user-height);
+  transform:translate(var(--home-nav-user-x), var(--home-nav-user-y));
 }
 
 /* =========================================================
@@ -319,10 +348,10 @@ body {
    ========================================================= */
 
 .home-content {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-top: calc(var(--home-header-height) + env(safe-area-inset-top));
-  padding-bottom: calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
+  min-height:100vh;
+  min-height:100dvh;
+  padding-top:calc(var(--home-header-height) + env(safe-area-inset-top));
+  padding-bottom:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
 }
 
 /* =========================================================
@@ -330,34 +359,34 @@ body {
    ========================================================= */
 
 .home-menu {
-  position: fixed;
-  z-index: 19;
-  right: 0;
-  top: calc(var(--home-header-height) + env(safe-area-inset-top));
-  width: min(var(--home-panel-width),var(--home-panel-max-width));
-  max-height: calc(100dvh - var(--home-header-height) - var(--home-bottom-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  overflow: auto;
-  background: var(--home-bg);
-  border-left: var(--home-line);
-  border-bottom: var(--home-line);
-  padding: var(--home-panel-pad-y) var(--home-panel-pad-x);
+  position:fixed;
+  z-index:19;
+  right:0;
+  top:calc(var(--home-header-height) + env(safe-area-inset-top));
+  width:min(var(--home-panel-width),var(--home-panel-max-width));
+  max-height:calc(100dvh - var(--home-header-height) - var(--home-bottom-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto;
+  background:var(--home-bg);
+  border-left:var(--home-line);
+  border-bottom:var(--home-line);
+  padding:var(--home-panel-pad-y) var(--home-panel-pad-x);
 }
 
 .home-menu[hidden] {
-  display: none;
+  display:none;
 }
 
 .home-menu button {
-  display: block;
-  width: 100%;
-  min-height: var(--home-panel-item-height);
-  text-align: left;
-  background: none;
-  border: 0;
-  color: var(--home-ink);
-  font: var(--home-panel-font-weight) var(--home-panel-font-size)/1.4 var(--home-font);
-  letter-spacing: var(--home-panel-letter-spacing);
-  padding: var(--home-panel-item-pad-y) 0;
-  opacity: 1;
+  display:block;
+  width:100%;
+  min-height:var(--home-panel-item-height);
+  text-align:left;
+  background:none;
+  border:0;
+  color:var(--home-ink);
+  font:var(--home-panel-font-weight) var(--home-panel-font-size)/1.4 var(--home-font);
+  letter-spacing:var(--home-panel-letter-spacing);
+  padding:var(--home-panel-item-pad-y) 0;
+  opacity:1;
 }
 
