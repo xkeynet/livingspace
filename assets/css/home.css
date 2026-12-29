@@ -101,10 +101,10 @@
   --home-panel-item-pad-y:12px;                      /* SVISLÉ ODSAZENÍ TEXTU POLOŽKY */
   --home-panel-font-size:15px;                       /* VELIKOST TEXTU MENU */
   --home-panel-font-weight:500;                      /* TLOUŠŤKA TEXTU MENU */
-  --home-panel-enter-duration:340ms;                 /* DOBA VYSUNUTÍ PANELU */
-  --home-panel-item-duration:420ms;                  /* DOBA POHYBU JEDNÉ POLOŽKY */
-  --home-panel-item-stagger:65ms;                    /* PRODLEVA MEZI POLOŽKAMI */
-  --home-panel-item-start:45ms;                      /* PRODLEVA PRVNÍ POLOŽKY */
+  --home-panel-enter-duration:680ms;                 /* DOBA VYSUNUTÍ PANELU */
+  --home-panel-item-duration:840ms;                  /* DOBA POHYBU JEDNÉ POLOŽKY */
+  --home-panel-item-stagger:130ms;                    /* PRODLEVA MEZI POLOŽKAMI */
+  --home-panel-item-start:90ms;                      /* PRODLEVA PRVNÍ POLOŽKY */
   --home-panel-letter-spacing:.08em;                 /* MEZERY MEZI PÍSMENY */
 }
 
