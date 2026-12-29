@@ -101,6 +101,10 @@
   --home-panel-item-pad-y:12px;                      /* SVISLÉ ODSAZENÍ TEXTU POLOŽKY */
   --home-panel-font-size:15px;                       /* VELIKOST TEXTU MENU */
   --home-panel-font-weight:500;                      /* TLOUŠŤKA TEXTU MENU */
+  --home-panel-enter-duration:340ms;                 /* DOBA VYSUNUTÍ PANELU */
+  --home-panel-item-duration:420ms;                  /* DOBA POHYBU JEDNÉ POLOŽKY */
+  --home-panel-item-stagger:65ms;                    /* PRODLEVA MEZI POLOŽKAMI */
+  --home-panel-item-start:45ms;                      /* PRODLEVA PRVNÍ POLOŽKY */
   --home-panel-letter-spacing:.08em;                 /* MEZERY MEZI PÍSMENY */
 }
 
@@ -391,3 +395,44 @@ body {
   opacity:1;
 }
 
+
+/* =========================================================
+   MENU — KLAVÍROVÝ NÁSTUP ZPRAVA DOLEVA
+   Pouze transformace, bez změny rozměrů a bez posunu layoutu.
+   ========================================================= */
+
+.home-menu {
+  overflow-x:hidden;
+}
+
+.home-menu:not([hidden]) {
+  animation:homePanelEnter var(--home-panel-enter-duration) var(--home-menu-easing) both;
+}
+
+.home-menu:not([hidden]) > button {
+  --home-item-index:0;
+  animation:homeMenuItemEnter var(--home-panel-item-duration) var(--home-menu-easing) both;
+  animation-delay:calc(var(--home-panel-item-start) + var(--home-item-index) * var(--home-panel-item-stagger));
+}
+
+.home-menu:not([hidden]) > button:nth-child(2) { --home-item-index:1; }
+.home-menu:not([hidden]) > button:nth-child(3) { --home-item-index:2; }
+.home-menu:not([hidden]) > button:nth-child(4) { --home-item-index:3; }
+.home-menu:not([hidden]) > button:nth-child(5) { --home-item-index:4; }
+
+@keyframes homePanelEnter {
+  from { transform:translateX(100%); }
+  to { transform:none; }
+}
+
+@keyframes homeMenuItemEnter {
+  from { transform:translateX(100vw); }
+  to { transform:none; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .home-menu:not([hidden]),
+  .home-menu:not([hidden]) > button {
+    animation:none;
+  }
+}
