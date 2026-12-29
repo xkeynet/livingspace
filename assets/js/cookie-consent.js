@@ -21,10 +21,11 @@
     controls.forEach(el => { el.inert = true; });
     document.body.style.overflow = 'hidden';
     backdrop.hidden = false;
-    theme?.setAttribute('content', '#242424');
+    // Horní část stránky a systémová barva zůstávají světlé.
     requestAnimationFrame(() => {
       sheet.classList.add('is-visible');
-      document.getElementById('declineOptionalBtn').focus({preventScroll:true});
+      sheet.setAttribute('tabindex', '-1');
+      sheet.focus({preventScroll:true});
     });
   }
   function complete(value) {
@@ -46,7 +47,7 @@
   sheet.addEventListener('keydown',event=>{
     if(event.key !== 'Tab') return;
     const items = Array.from(sheet.querySelectorAll('a,button'));
-    if(event.shiftKey && document.activeElement === items[0]) {event.preventDefault();items.at(-1).focus();}
+    if(event.shiftKey && (document.activeElement === items[0] || document.activeElement === sheet)) {event.preventDefault();items.at(-1).focus();}
     else if(!event.shiftKey && document.activeElement === items.at(-1)) {event.preventDefault();items[0].focus();}
   });
   setTimeout(show,REVEAL_DELAY);
