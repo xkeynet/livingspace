@@ -51,6 +51,36 @@
      AUTH TABS — PŘEPÍNÁNÍ LOG IN / SIGN UP
      ========================================================= */
 
+  /* =========================================================
+     DATUM NAROZENÍ — MÍSTNÍ DATUM A NATIVNÍ KALENDÁŘ
+     ========================================================= */
+
+  const birthday = document.getElementById('signupBirthday');
+  let birthdayEdited = false;
+
+  const refreshBirthday = () => {
+    const now = new Date();
+    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    birthday.max = today;
+    // Výchozí datum je pouze návrh; uživatelský výběr nepřepisujeme.
+    if (!birthdayEdited) birthday.value = today;
+  };
+
+  birthday.addEventListener('input', () => { birthdayEdited = true; });
+  birthday.addEventListener('change', () => { birthdayEdited = true; });
+  birthday.addEventListener('click', () => {
+    // Safari používá vlastní nativní ovládání; ostatní prohlížeče mohou nabídnout showPicker.
+    if (typeof birthday.showPicker === 'function') {
+      try { birthday.showPicker(); } catch { /* Nativní ovládání zůstává dostupné. */ }
+    }
+  });
+  refreshBirthday();
+  window.addEventListener('pageshow', refreshBirthday);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshBirthday();
+  });
+  window.setInterval(refreshBirthday, 60000);
+
   const tabs = Array.from(document.querySelectorAll('.card-tab'));
   const selectTab = selected => {
     tabs.forEach(tab => {
