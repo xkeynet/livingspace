@@ -9,10 +9,10 @@
      HEADER — VELIKOST A ODSAZENÍ
      ========================================================= */
 
-  --headerTop:18px;        /* HORNÍ ODSAZENÍ JAKO NA LEGAL STRÁNKÁCH */
-  --headerPadX:14px;       /* ODSAZENÍ OD LEVÉHO A PRAVÉHO OKRAJE */
-  --headerH:44px;          /* VÝŠKA HLAVIČKY */
-  --headerSlotW:34px;      /* STEJNÁ ŠÍŘKA OBOU KRAJNÍCH POZIC */
+  --headerTop:0px;         /* HORNÍ ODSAZENÍ */
+  --headerPadX:14px;       /* ODSAZENÍ FORMULÁŘE */
+  --headerH:64px;          /* VÝŠKA HLAVIČKY JAKO HOME */
+  --headerSlotW:44px;      /* STEJNÁ ŠÍŘKA OBOU KRAJNÍCH POZIC */
   --headerMaxW:616px;      /* MAXIMÁLNÍ ŠÍŘKA NA VELKÝCH DISPLEJÍCH */
 
   /* =========================================================
@@ -31,17 +31,7 @@
 
   --logoSize:220px;        /* VELIKOST LOGA — PŘIROZENÝ POMĚR STRAN */
   --logoX:0px;             /* - = DOLEVA / + = DOPRAVA */
-  --logoY:-4px;             /* - = NAHORU / + = DOLŮ */
-
-  /* =========================================================
-     MENU — VELIKOST A POLOHA
-     ========================================================= */
-
-  --menuW:21px;            /* ŠÍŘKA IKONY */
-  --menuH:14px;            /* VÝŠKA IKONY */
-  --menuStroke:2px;       /* TLOUŠŤKA ČAR */
-  --menuX:0px;             /* - = DOLEVA / + = DOPRAVA */
-  --menuY:0px;             /* - = NAHORU / + = DOLŮ */
+  --logoY:0px;             /* - = NAHORU / + = DOLŮ */
 
   /* =========================================================
      ARROW ANIMATION — SHODNÉ ČASOVÁNÍ S LEGAL
@@ -148,7 +138,7 @@ body {
   margin:0 auto;
 }
 
-.card-back, .card-menu {
+.card-back {
   display:flex;
   align-items:center;
   justify-content:center;
@@ -165,7 +155,6 @@ body {
 
 .card-back { justify-self:start; cursor:pointer; grid-column:1; grid-row:1; }
 .card-back[hidden] { display:none !important; }
-.card-menu { justify-self:end; opacity:1; grid-column:3; grid-row:1; }
 .card-back:focus-visible { outline:2px solid #000000; outline-offset:3px; }
 
 .card-header img {
@@ -203,17 +192,6 @@ body {
   transform:translate(var(--logoX),var(--logoY));
 }
 
-.card-menu-icon {
-  display:block;
-  flex-shrink:0;
-  width:var(--menuW);
-  height:var(--menuH);
-  background:linear-gradient(#000,#000) top / 100% var(--menuStroke) no-repeat,
-             linear-gradient(#000,#000) center / 100% var(--menuStroke) no-repeat,
-             linear-gradient(#000,#000) bottom / 100% var(--menuStroke) no-repeat;
-  transform:translate(var(--menuX),var(--menuY));
-  pointer-events:none;
-}
 
 /* =========================================================
    ARROW SPIN — 900° JAKO NA LEGAL STRÁNKÁCH
@@ -514,3 +492,17 @@ body {
 /* IKONY — ČERNÉ, GOOGLE V ORIGINÁLNÍCH BARVÁCH */
 .card-eye img,.card-social-apple img {filter:brightness(0);}
 .card-menu-icon {background:linear-gradient(#000,#000) top / 100% var(--menuStroke) no-repeat,linear-gradient(#000,#000) bottom / 100% var(--menuStroke) no-repeat;}
+
+/* =========================================================
+   HEADER — GEOMETRIE HOME, PRAVÁ POZICE ZÁMĚRNĚ PRÁZDNÁ
+   ========================================================= */
+.card-header {
+  position:relative;
+  max-width:none;
+  width:auto;
+  margin:0 calc(-1 * max(var(--headerPadX),env(safe-area-inset-right,0px),env(safe-area-inset-left,0px)));
+  padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid rgba(0,0,0,.16);
+}
+.card-header .card-back {width:44px;height:44px;justify-self:center;}
+.card-header .card-logo {width:100%;max-width:var(--logoSize);height:auto;}
