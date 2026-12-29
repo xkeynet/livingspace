@@ -1,3 +1,32 @@
-/* =========================================================
-   MAIN / Sdílený redakční styl všech článků
-   ========================================================= */
+/* MAIN — centrální pixelová konfigurace článků */
+:root {
+  --article-max-width:720px; /* maximální šířka obsahu */
+  --article-padding-x:14px; /* boční odsazení */
+  --article-padding-top:14px; /* mezera pod horní lištou */
+  --article-title-size:24px;
+  --article-title-weight:700;
+  --article-title-line-height:1.2;
+  --article-title-gap:14px;
+  --article-text-font:Georgia,"Times New Roman",serif;
+  --article-text-size:17px;
+  --article-text-line-height:1.5;
+  --article-subtitle-size:22px;
+  --article-paragraph-gap:16px;
+  --article-section-gap:24px;
+  --article-photo-gap:20px;
+  --article-end-gap:32px;
+}
+.ls-main {max-width:var(--article-max-width);margin:0 auto;padding:var(--article-padding-top) var(--article-padding-x) var(--article-end-gap);}
+.ls-main article {margin:0 0 var(--article-section-gap);}
+.ls-main figure {margin:0;}
+.ls-main img {display:block;width:100%;height:auto;border-radius:0;}
+.ls-main h1,.ls-main h2 {margin:0;font-family:var(--home-font);color:#000;}
+.ls-main h1 {margin-top:var(--article-title-gap);font-size:var(--article-title-size);font-weight:var(--article-title-weight);line-height:var(--article-title-line-height);}
+.ls-title {font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ls-title:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+.ls-reading {font-family:var(--article-text-font);font-size:var(--article-text-size);line-height:var(--article-text-line-height);text-align:left;hyphens:none;margin-top:var(--article-section-gap);}
+.ls-reading p {margin:0 0 var(--article-paragraph-gap);}
+.ls-reading h2 {font-size:var(--article-subtitle-size);line-height:1.25;margin:0 0 var(--article-paragraph-gap);}
+.ls-reading figure {margin:var(--article-photo-gap) 0;}
+.ls-reading section {margin-top:var(--article-section-gap);}
+.ls-main [hidden] {display:none!important;}

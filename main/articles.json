@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "articles": []
+  "articles": [
+    {
+      "id": "0001",
+      "title": "Dům na okraji Beskyd: bydlení s výhledem na beskydské vrcholy",
+      "cover": "/assets/pics/0001.webp",
+      "coverAlt": "Dům s dřevěnou fasádou v Beskydech",
+      "width": 2560,
+      "height": 1920,
+      "content": "/main/articles/0001/0001.html"
+    }
+  ]
 }
