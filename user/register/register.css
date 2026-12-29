@@ -1,0 +1,516 @@
+/* =========================================================
+   LIVINGSPACE — USER CARD / HEADER + AUTH
+   ========================================================= */
+
+:root {
+  --cardBackground:#FAF9F6; /* BARVA POZADÍ STRÁNKY */
+
+  /* =========================================================
+     HEADER — VELIKOST A ODSAZENÍ
+     ========================================================= */
+
+  --headerTop:18px;        /* HORNÍ ODSAZENÍ JAKO NA LEGAL STRÁNKÁCH */
+  --headerPadX:14px;       /* ODSAZENÍ OD LEVÉHO A PRAVÉHO OKRAJE */
+  --headerH:44px;          /* VÝŠKA HLAVIČKY */
+  --headerSlotW:34px;      /* STEJNÁ ŠÍŘKA OBOU KRAJNÍCH POZIC */
+  --headerMaxW:616px;      /* MAXIMÁLNÍ ŠÍŘKA NA VELKÝCH DISPLEJÍCH */
+
+  /* =========================================================
+     BACK ARROW — VELIKOST A POLOHA
+     ========================================================= */
+
+  --arrowW:12px;           /* ŠÍŘKA IKONY */
+  --arrowH:12px;           /* VÝŠKA IKONY */
+  --arrowStroke:2px;      /* TLOUŠŤKA HRAN — SHODNÁ S LEGAL */
+  --arrowX:0px;            /* - = DOLEVA / + = DOPRAVA */
+  --arrowY:0px;            /* - = NAHORU / + = DOLŮ */
+
+  /* =========================================================
+     LOGO — VELIKOST A POLOHA
+     ========================================================= */
+
+  --logoSize:220px;        /* VELIKOST LOGA — PŘIROZENÝ POMĚR STRAN */
+  --logoX:0px;             /* - = DOLEVA / + = DOPRAVA */
+  --logoY:-4px;             /* - = NAHORU / + = DOLŮ */
+
+  /* =========================================================
+     MENU — VELIKOST A POLOHA
+     ========================================================= */
+
+  --menuW:21px;            /* ŠÍŘKA IKONY */
+  --menuH:14px;            /* VÝŠKA IKONY */
+  --menuStroke:2px;       /* TLOUŠŤKA ČAR */
+  --menuX:0px;             /* - = DOLEVA / + = DOPRAVA */
+  --menuY:0px;             /* - = NAHORU / + = DOLŮ */
+
+  /* =========================================================
+     ARROW ANIMATION — SHODNÉ ČASOVÁNÍ S LEGAL
+     ========================================================= */
+
+  --arrowDuration:1600ms;  /* DÉLKA ROTACE */
+  --arrowEasing:cubic-bezier(.14,.92,.18,1);
+
+  /* =========================================================
+     AUTH — BAREVNÁ PALETA A ROZMĚRY
+     ========================================================= */
+
+  --authAccent:#000000;
+  --authWhite:#000000;
+  --authSecondary:#555555;
+  --authHelper:#555555;
+  --authBorder:#999999;
+  --authRule:#CCCCCC;
+  --authRadius:4px;       /* SHODNÉ S COOKIE TLAČÍTKY */
+  --authTop:28px;         /* MEZERA POD HLAVIČKOU */
+  --authFontSize:14px;
+  --authWeight:600;
+  --tabHeight:42px;
+  --tabPadX:8px;
+  --tabRuleH:2px;
+  --formTop:30px;         /* MEZERA POD LIŠTOU */
+  --fieldGap:20px;
+  --labelGap:3px;
+  --inputHeight:36px;
+  --inputPadX:12px;
+  --inputFontSize:16px;   /* BEZ AUTOMATICKÉHO ZOOMU NA IOS */
+  --eyeW:16px;
+  --eyeH:16px;
+  --eyeX:0px;             /* - = DOLEVA / + = DOPRAVA */
+  --eyeY:0px;             /* - = NAHORU / + = DOLŮ */
+  --forgotTop:10px;
+  --submitTop:22px;
+  --submitHeight:46px;
+  --submitFontSize:16px;
+  --dividerTop:18px;
+  --dividerGap:16px;
+
+  /* FORGOT PASSWORD — ROZMĚRY A POLOHA */
+  --resetArrowW:12px;
+  --resetArrowH:12px;
+  --resetArrowStroke:2px;
+  --resetArrowX:0px; /* - = DOLEVA / + = DOPRAVA */
+  --resetArrowY:0px; /* - = NAHORU / + = DOLŮ */
+  --resetHeadingGap:14px;
+  --resetTitleSize:16px;
+  --resetDescriptionTop:24px;
+  --resetFieldTop:22px;
+  --resetSubmitTop:30px;
+
+  /* SOCIAL — VELIKOST A POLOHA JEDNOTLIVÝCH IKON */
+  --socialTop:12px;
+  --socialGap:18px;
+  --socialTouchSize:44px;
+  --socialGoogleW:26px;
+  --socialGoogleH:26px;
+  --socialGoogleX:0px; /* - = DOLEVA / + = DOPRAVA */
+  --socialGoogleY:1px; /* - = NAHORU / + = DOLŮ */
+  --socialAppleW:30px;
+  --socialAppleH:30px;
+  --socialAppleX:0px; /* - = DOLEVA / + = DOPRAVA */
+  --socialAppleY:-1px; /* - = NAHORU / + = DOLŮ */
+
+  /* SIGN UP — NEWSLETTER A COPYRIGHT */
+  --newsletterTop:18px;
+  --newsletterBox:18px;
+  --newsletterGap:12px;
+  --copyrightTop:16px; /* MEZERA POD SOCIÁLNÍMI IKONAMI */
+  --copyrightFontSize:12px;
+}
+
+* { box-sizing:border-box; }
+
+html, body {
+  margin:0;
+  min-height:100%;
+  background:var(--cardBackground);
+  color:#000;
+  font-family:Barlow,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+
+body {
+  min-height:100vh;
+  min-height:100dvh;
+  padding:calc(var(--headerTop) + env(safe-area-inset-top,0px)) max(var(--headerPadX),env(safe-area-inset-right,0px),env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px);
+}
+
+/* =========================================================
+   HEADER — SYMETRICKÉ POZICE
+   ========================================================= */
+
+.card-header {
+  display:grid;
+  grid-template-columns:var(--headerSlotW) minmax(0,1fr) var(--headerSlotW);
+  grid-template-rows:minmax(0,1fr);
+  align-items:center;
+  height:var(--headerH);
+  max-width:var(--headerMaxW);
+  margin:0 auto;
+}
+
+.card-back, .card-menu {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:var(--headerH);
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.card-back { justify-self:start; cursor:pointer; grid-column:1; grid-row:1; }
+.card-back[hidden] { display:none !important; }
+.card-menu { justify-self:end; opacity:1; grid-column:3; grid-row:1; }
+.card-back:focus-visible { outline:2px solid #000000; outline-offset:3px; }
+
+.card-header img {
+  display:block;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.card-back .card-arrow-glyph {
+  box-sizing:content-box;
+  content:"";
+  flex-shrink:0;
+  width:var(--arrowW);
+  height:var(--arrowH);
+  position:relative;
+  left:var(--arrowX);
+  top:var(--arrowY);
+  transform-origin:50% 50%;
+  border-top:var(--arrowStroke) solid #000;
+  border-left:var(--arrowStroke) solid #000;
+  transform:rotate(135deg) translateZ(0);
+  will-change:transform;
+  backface-visibility:hidden;
+}
+
+.card-logo {
+  grid-column:2;
+  grid-row:1;
+  justify-self:center;
+  width:var(--logoSize);
+  max-width:min(100%, var(--logoSize));
+  height:auto;
+  transform:translate(var(--logoX),var(--logoY));
+}
+
+.card-menu-icon {
+  display:block;
+  flex-shrink:0;
+  width:var(--menuW);
+  height:var(--menuH);
+  background:linear-gradient(#000,#000) top / 100% var(--menuStroke) no-repeat,
+             linear-gradient(#000,#000) center / 100% var(--menuStroke) no-repeat,
+             linear-gradient(#000,#000) bottom / 100% var(--menuStroke) no-repeat;
+  transform:translate(var(--menuX),var(--menuY));
+  pointer-events:none;
+}
+
+/* =========================================================
+   ARROW SPIN — 900° JAKO NA LEGAL STRÁNKÁCH
+   CSS CARET — SHODNÁ GEOMETRIE A ROTACE S LEGAL
+   ========================================================= */
+
+.card-back.spin .card-arrow-glyph {
+  animation:arrowSpin var(--arrowDuration) var(--arrowEasing) forwards;
+}
+
+@keyframes arrowSpin {
+  0% { transform:rotate(135deg) translateZ(0); }
+  100% { transform:rotate(1035deg) translateZ(0); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .card-back .card-arrow-glyph, .card-back.spin .card-arrow-glyph {
+    animation:none;
+    transform:rotate(315deg);
+  }
+}
+
+/* =========================================================
+   AUTH — LOG IN / SIGN UP
+   ========================================================= */
+
+.card-auth {
+  max-width:var(--headerMaxW);
+  margin:var(--authTop) auto 0;
+  padding-bottom:24px;
+  font-size:var(--authFontSize);
+  color:var(--authWhite);
+}
+
+.card-auth button, .card-auth input { font:inherit; }
+.card-auth button { -webkit-tap-highlight-color:transparent; }
+.card-auth button:disabled { opacity:1; cursor:default; }
+.card-auth button:focus-visible { outline:2px solid var(--authAccent); outline-offset:2px; }
+
+.card-tabs {
+  display:flex;
+  align-items:stretch;
+  border-bottom:var(--tabRuleH) solid var(--authRule);
+}
+
+.card-tab {
+  position:relative;
+  height:var(--tabHeight);
+  padding:0 var(--tabPadX);
+  border:0;
+  background:transparent;
+  color:var(--authWhite);
+  font-weight:var(--authWeight) !important;
+}
+
+.card-tab[aria-selected="true"] { color:var(--authAccent); }
+.card-tab[aria-selected="true"]::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:calc(-1 * var(--tabRuleH));
+  height:var(--tabRuleH);
+  background:var(--authAccent);
+}
+
+/* =========================================================
+   LOGIN — VSTUPNÍ POLE A VIDITELNOST HESLA
+   ========================================================= */
+
+.card-login, .card-signup { margin-top:var(--formTop); }
+.card-field input::placeholder { color:var(--authSecondary); opacity:1; }
+.card-field + .card-field { margin-top:var(--fieldGap); }
+.card-field label {
+  display:block;
+  margin-bottom:var(--labelGap);
+  font-weight:var(--authWeight);
+}
+
+.card-field input {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:var(--inputHeight);
+  padding:0 var(--inputPadX);
+  border:1px solid var(--authBorder);
+  border-radius:var(--authRadius);
+  background:transparent;
+  color:var(--authWhite);
+  font-size:var(--inputFontSize);
+  appearance:none;
+}
+
+.card-field input:focus { outline:1px solid var(--authAccent); border-color:var(--authAccent); }
+.card-password { position:relative; }
+.card-password input { padding-right:48px; }
+.card-eye {
+  position:absolute;
+  top:0;
+  right:0;
+  width:40px;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+
+.card-eye img {
+  display:block;
+  flex-shrink:0;
+  width:var(--eyeW);
+  height:var(--eyeH);
+  transform:translate(var(--eyeX),var(--eyeY));
+  pointer-events:none;
+}
+
+.card-forgot {
+  display:block;
+  margin:var(--forgotTop) 0 0 auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--authSecondary);
+  font-weight:var(--authWeight) !important;
+}
+
+.card-submit {
+  display:block;
+  width:100%;
+  height:var(--submitHeight);
+  margin-top:var(--submitTop);
+  border:0;
+  border-radius:var(--authRadius);
+  background:var(--authAccent);
+  color:#FFFFFF;
+  font-size:var(--submitFontSize) !important;
+  font-weight:700 !important;
+}
+
+.card-divider {
+  display:flex;
+  align-items:center;
+  gap:var(--dividerGap);
+  margin-top:var(--dividerTop);
+  color:var(--authHelper);
+  font-weight:var(--authWeight);
+  text-align:center;
+}
+
+.card-divider::before, .card-divider::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--authBorder);
+}
+
+/* =========================================================
+   SIGN UP — NEWSLETTER A COPYRIGHT
+   ========================================================= */
+
+.card-newsletter {
+  display:flex;
+  align-items:center;
+  gap:var(--newsletterGap);
+  margin-top:var(--newsletterTop);
+  font-weight:var(--authWeight);
+  cursor:pointer;
+}
+
+.card-newsletter input {
+  appearance:none;
+  flex-shrink:0;
+  width:var(--newsletterBox);
+  height:var(--newsletterBox);
+  margin:0;
+  border:1px solid var(--authBorder);
+  border-radius:var(--authRadius);
+  background:transparent;
+}
+
+.card-newsletter input:checked {
+  background:var(--authAccent);
+  border-color:var(--authAccent);
+  display:grid;
+  place-items:center;
+}
+
+.card-newsletter input:checked::after {
+  content:"";
+  width:5px;
+  height:9px;
+  border:solid #FFFFFF;
+  border-width:0 2px 2px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+
+.card-newsletter input:focus-visible { outline:2px solid var(--authAccent); outline-offset:2px; }
+/* BIRTHDAY — ZAROVNÁNÍ DATA VLEVO I V IOS SAFARI */
+.card-field input[type="date"] { color-scheme:light; text-align:left; }
+/* EMAIL A BIRTHDAY — SVISLÉ VYSTŘEDĚNÍ TEXTU */
+.card-field input[type="email"], .card-field input[type="date"] {
+  line-height:calc(var(--inputHeight) - 2px);
+}
+.card-field input[type="date"]::-webkit-date-and-time-value {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:calc(var(--inputHeight) - 2px);
+  text-align:left;
+  margin:0;
+  padding:0;
+}
+.card-field input[type="date"]::-webkit-datetime-edit { padding:0; }
+.card-copyright {
+  margin-top:var(--copyrightTop);
+  color:var(--authHelper);
+  font-size:var(--copyrightFontSize);
+  text-align:center;
+}
+
+/* =========================================================
+   FORGOT PASSWORD — OBNOVA HESLA / UI
+   ========================================================= */
+
+.card-auth [hidden] { display:none !important; }
+.card-forgot { cursor:pointer; }
+.card-reset-heading { display:flex; align-items:center; gap:var(--resetHeadingGap); }
+.card-reset-heading h1 { margin:0; font-size:var(--resetTitleSize); font-weight:700; }
+.card-reset-back {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 28px;
+  width:28px;
+  height:var(--headerH);
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+.card-reset-back .card-arrow-glyph {
+  box-sizing:content-box;
+  content:"";
+  flex-shrink:0;
+  position:relative;
+  left:var(--resetArrowX);
+  top:var(--resetArrowY);
+  width:var(--resetArrowW);
+  height:var(--resetArrowH);
+  border-top:var(--resetArrowStroke) solid #000;
+  border-left:var(--resetArrowStroke) solid #000;
+  transform-origin:50% 50%;
+  transform:rotate(135deg) translateZ(0);
+  backface-visibility:hidden;
+}
+.card-reset-back.spin .card-arrow-glyph { animation:arrowSpin var(--arrowDuration) var(--arrowEasing) forwards; }
+.card-reset-description { margin:var(--resetDescriptionTop) 0 var(--resetFieldTop); font-weight:var(--authWeight); }
+.card-reset .card-submit { margin-top:var(--resetSubmitTop); }
+@media (prefers-reduced-motion:reduce) {
+  .card-reset-back .card-arrow-glyph, .card-reset-back.spin .card-arrow-glyph { animation:none; transform:rotate(315deg); }
+}
+
+/* =========================================================
+   SOCIAL — GOOGLE / APPLE
+   ========================================================= */
+
+.card-social {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--socialGap);
+  margin-top:var(--socialTop);
+}
+.card-social-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 var(--socialTouchSize);
+  width:var(--socialTouchSize);
+  height:var(--socialTouchSize);
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.card-social-button img {
+  display:block;
+  flex-shrink:0;
+  object-fit:contain;
+  pointer-events:none;
+}
+.card-social-google img { width:var(--socialGoogleW); height:var(--socialGoogleH); transform:translate(var(--socialGoogleX),var(--socialGoogleY)); }
+.card-social-apple img { width:var(--socialAppleW); height:var(--socialAppleH); transform:translate(var(--socialAppleX),var(--socialAppleY)); }
+
+/* IKONY — ČERNÉ, GOOGLE V ORIGINÁLNÍCH BARVÁCH */
+.card-eye img,.card-social-apple img {filter:brightness(0);}
+.card-menu-icon {background:linear-gradient(#000,#000) top / 100% var(--menuStroke) no-repeat,linear-gradient(#000,#000) bottom / 100% var(--menuStroke) no-repeat;}
