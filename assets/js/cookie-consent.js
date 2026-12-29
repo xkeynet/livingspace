@@ -31,10 +31,6 @@
   }
   function complete(value) {
     try { localStorage.setItem(KEY,value); } catch {}
-    window.gtag?.('consent','update',{
-      analytics_storage:value === 'accept_all' ? 'granted' : 'denied',
-      ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'
-    });
     sheet.classList.remove('is-visible');
     sheet.classList.add('is-closing');
     backdrop.hidden = true;

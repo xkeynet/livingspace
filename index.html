@@ -93,14 +93,8 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    let cookieChoice = null;
-    try { cookieChoice = localStorage.getItem('livingspace_cookie_consent'); } catch {}
-    gtag('consent', 'default', {
-      analytics_storage: cookieChoice === 'accept_all' ? 'granted' : 'denied',
-      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
-    });
     gtag('js', new Date());
-    gtag('config', 'G-ZL8N7FS7NT');
+    gtag('config', 'G-ZL8N7FS7NT', { allow_google_signals: false, allow_ad_personalization_signals: false });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL8N7FS7NT"></script>
 
