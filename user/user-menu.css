@@ -1,0 +1,29 @@
+/* LIVINGSPACE — USER / MENU: GEOMETRIE A ANIMACE SHODNÁ S HOME */
+:root {
+  --home-menu-width:32px;                            /* ŠÍŘKA HAMBURGERU */
+  --home-menu-height:24px;                           /* VÝŠKA HAMBURGERU */
+  --home-menu-stroke:2;                              /* TLOUŠŤKA ČAR HAMBURGERU */
+  --home-menu-x:0px;                                 /* POSUN HAMBURGERU: - = DOLEVA / + = DOPRAVA */
+  --home-menu-y:0px;                                 /* POSUN HAMBURGERU: - = NAHORU / + = DOLŮ */
+  --home-menu-duration:340ms;                        /* DOBA ANIMACE */
+  --home-menu-easing:cubic-bezier(.22,1,.36,1);      /* PRŮBĚH ANIMACE */
+  --home-menu-cross-scale:.68;                       /* ZKRÁCENÍ ČAR PŘI OTEVŘENÍ */
+}
+.user-menu-toggle {
+  display:grid;place-items:center;grid-column:3;grid-row:1;justify-self:end;
+  width:44px;height:44px;padding:0;border:0;background:transparent;color:#000;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+}
+.user-menu-toggle:focus-visible {outline:2px solid #0046FC;outline-offset:2px;}
+.user-menu-toggle:focus:not(:focus-visible) {outline:none;}
+.user-menu-toggle .user-menu-glyph {
+  display:block;width:var(--home-menu-width);height:var(--home-menu-height);overflow:visible;
+  fill:none;stroke:currentColor;stroke-width:var(--home-menu-stroke);stroke-linecap:butt;stroke-linejoin:miter;
+  transform:translate(var(--home-menu-x),var(--home-menu-y));
+}
+.user-menu-toggle .menu-line {transform-box:view-box;transition:transform var(--home-menu-duration) var(--home-menu-easing);}
+.user-menu-toggle .menu-line-top {transform-origin:16px 8px;}
+.user-menu-toggle .menu-line-bottom {transform-origin:16px 16px;}
+.user-menu-toggle[data-open=true] .menu-line-top {transform:translateY(4px) rotate(45deg) scaleX(var(--home-menu-cross-scale));}
+.user-menu-toggle[data-open=true] .menu-line-bottom {transform:translateY(-4px) rotate(-45deg) scaleX(var(--home-menu-cross-scale));}
+@media (prefers-reduced-motion:reduce) {.user-menu-toggle .menu-line {transition:none;}}
