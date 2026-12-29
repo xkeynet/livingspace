@@ -27,3 +27,35 @@
 .user-menu-toggle[data-open=true] .menu-line-top {transform:translateY(4px) rotate(45deg) scaleX(var(--home-menu-cross-scale));}
 .user-menu-toggle[data-open=true] .menu-line-bottom {transform:translateY(-4px) rotate(-45deg) scaleX(var(--home-menu-cross-scale));}
 @media (prefers-reduced-motion:reduce) {.user-menu-toggle .menu-line {transition:none;}}
+
+/* =========================================================
+   USER HEADER — STEJNÁ SOUŘADNICOVÁ SOUSTAVA JAKO HOME
+   ========================================================= */
+:root {
+  --home-line:1px solid rgba(0,0,0,.16);             /* ODDĚLOVACÍ LINKA */
+  --home-header-height:64px;                         /* VÝŠKA HORNÍHO NAVBARU */
+  --home-header-pad-x:12px;                          /* BOČNÍ ODSAZENÍ HORNÍHO NAVBARU */
+  --home-control-box:44px;                           /* VELIKOST KLIKACÍ PLOCHY */
+  --logoSize:220px;                                  /* VELIKOST LOGA: VĚTŠÍ ČÍSLO = VĚTŠÍ LOGO */
+  --logoX:0px;                                       /* POSUN LOGA: - = DOLEVA / + = DOPRAVA */
+  --logoY:0px;                                       /* POSUN LOGA: - = NAHORU / + = DOLŮ */
+}
+body:has(.card-header) {padding-top:env(safe-area-inset-top,0px);}
+.card-header,.menu-header {
+  position:relative;
+  width:100%;max-width:none;
+  height:var(--home-header-height);
+  margin:0;
+  padding:0 max(var(--home-header-pad-x),env(safe-area-inset-right,0px)) 0 max(var(--home-header-pad-x),env(safe-area-inset-left,0px));
+  grid-template-columns:var(--home-control-box) minmax(0,1fr) var(--home-control-box);
+  grid-template-rows:minmax(0,1fr);
+  border-bottom:var(--home-line);
+}
+.card-header {width:auto;margin-left:calc(-1 * max(var(--headerPadX),env(safe-area-inset-right,0px),env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(var(--headerPadX),env(safe-area-inset-right,0px),env(safe-area-inset-left,0px)));}
+.menu-header {margin-top:env(safe-area-inset-top,0px);}
+.card-header .card-back,.menu-header .menu-back,.card-header .user-menu-toggle,.menu-header .user-menu-toggle {
+  width:var(--home-control-box);height:var(--home-control-box);justify-self:center;
+}
+.card-header .card-logo,.menu-header .menu-logo {
+  width:100%;max-width:var(--logoSize);height:auto;transform:translate(var(--logoX),var(--logoY));
+}
