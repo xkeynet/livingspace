@@ -135,6 +135,51 @@
   });
 
   /* =========================================================
+     PIXEL PRECISION — ZAROVNÁNÍ HRAN NA FYZICKÉ PIXELY
+     Bez změny rozměrů a bez zásahu do SVG nebo animací.
+     ========================================================= */
+  const snapTargets = Array.from(document.querySelectorAll(
+    '.card-field input,.card-newsletter input,.card-submit,.card-tabs'
+  ));
+  const snapDividers = Array.from(document.querySelectorAll('.card-divider'));
+  let snapFrame = 0;
+  const snapEdges = () => {
+    snapFrame = 0;
+    const viewport = window.visualViewport;
+    const scale = (window.devicePixelRatio || 1) * (viewport?.scale || 1);
+    const ox = viewport?.offsetLeft || 0;
+    const oy = viewport?.offsetTop || 0;
+    const correction = (v, origin) => Math.round((v - origin) * scale) / scale - (v - origin);
+    // Nejprve čtení geometrie, poté zápis; žádné střídání layoutu a zápisů.
+    const updates = snapTargets.filter(el => el.getClientRects().length).map(el => {
+      const r = el.getBoundingClientRect();
+      return [el, correction(r.left - (parseFloat(el.style.getPropertyValue('--pixel-snap-x')) || 0), ox),
+        correction(r.top - (parseFloat(el.style.getPropertyValue('--pixel-snap-y')) || 0), oy)];
+    });
+    const dividers = snapDividers.filter(el => el.getClientRects().length).map(el => {
+      const r = el.getBoundingClientRect();
+      return [el, correction(r.top + (r.height - 1) / 2, oy)];
+    });
+    updates.forEach(([el,x,y]) => {
+      el.style.setProperty('--pixel-snap-x', x + 'px');
+      el.style.setProperty('--pixel-snap-y', y + 'px');
+    });
+    dividers.forEach(([el,y]) => el.style.setProperty('--pixel-divider-y', y + 'px'));
+  };
+  const scheduleSnap = () => {
+    if (!snapFrame) snapFrame = requestAnimationFrame(snapEdges);
+  };
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(scheduleSnap);
+    document.querySelectorAll('.card-auth,.card-login,.card-signup,.card-reset').forEach(el => observer.observe(el));
+  }
+  window.addEventListener('resize', scheduleSnap);
+  window.addEventListener('pageshow', scheduleSnap);
+  window.visualViewport?.addEventListener('resize', scheduleSnap);
+  document.fonts?.ready.then(scheduleSnap);
+  scheduleSnap();
+
+  /* =========================================================
      PAGE LIFECYCLE — NOVÝ COMMIT I PO OBNOVĚ Z BFCACHE
      ========================================================= */
 

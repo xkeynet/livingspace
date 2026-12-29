@@ -506,3 +506,18 @@ body {
 }
 .card-header .card-back {width:44px;height:44px;justify-self:center;}
 .card-header .card-logo {width:100%;max-width:var(--logoSize);height:auto;}
+
+/* =========================================================
+   PIXEL PRECISION — KOREKCE HRAN BEZ ZMĚNY LAYOUTU
+   Posun nejvýše o polovinu fyzického pixelu na každé ose.
+   Bez transformací, filtrů a nových GPU vrstev.
+   ========================================================= */
+.card-field input,.card-newsletter input,.card-submit,.card-tabs {
+  position:relative;
+  left:var(--pixel-snap-x,0px);
+  top:var(--pixel-snap-y,0px);
+}
+.card-divider::before,.card-divider::after {
+  position:relative;
+  top:var(--pixel-divider-y,0px);
+}
