@@ -1,51 +1,363 @@
-/* LIVINGSPACE — HOME */
+/* =========================================================
+   LIVINGSPACE — HOME / ROOT / PIXEL POSITION CONTROLS
+   ========================================================= */
 :root {
-  --home-bg:#FAF9F6;
-  --home-ink:#000000;
-  --home-header-height:64px;
-  --home-bottom-height:48px;
-  --home-bottom-offset:-6px;
-  --home-icon-size:24px;
-  --home-search-stroke:2;
-  --home-menu-stroke:2;
-  --home-bottom-icon-size:26px;
-  --home-bottom-pad-x:36px;
-  --home-line:1px solid rgba(0,0,0,.16);
+  /* BARVY A TYPOGRAFIE */
+  --home-bg: #FAF9F6;
+  --home-ink: #000000;
+  --home-font: Barlow, Arial, sans-serif;
+  --home-line: 1px solid rgba(0,0,0,.16);
+
+  /* HORNÍ NAVBAR — SAFE AREA A ROZMĚRY */
+  --home-header-height: 64px;
+  --home-header-pad-x: 12px;
+  --home-control-box: 44px;
+
+  /* LOGO — ROZMĚRY A POLOHA */
+  --home-logo-width: 220px;
+  --home-logo-height: 44px;
+  --home-logo-x: 0px;
+  --home-logo-y: 0px;
+
+  /* SEARCH — ROZMĚRY, TLOUŠŤKA A POLOHA */
+  --home-icon-size: 24px;
+  --home-search-width: var(--home-icon-size);
+  --home-search-height: var(--home-icon-size);
+  --home-search-stroke: 2;
+  --home-search-x: 0px;
+  --home-search-y: 0px;
+
+  /* HAMBURGER — ROZMĚRY, TLOUŠŤKA A POLOHA */
+  --home-menu-width: 32px;
+  --home-menu-height: 24px;
+  --home-menu-stroke: 2;
+  --home-menu-x: 0px;
+  --home-menu-y: 0px;
+  --home-menu-duration: 340ms;
+  --home-menu-easing: cubic-bezier(.22,1,.36,1);
+  --home-menu-cross-scale: .68;
+
+  /* SPODNÍ NAVBAR — SAFE AREA A ROZMĚRY */
+  --home-bottom-height: 48px;
+  --home-bottom-offset: -6px;
+  --home-bottom-pad-x: 36px;
+  --home-bottom-line-y: 5px;
+  --home-bottom-icon-size: 26px;
+
+  /* HOME — ROZMĚRY A POLOHA */
+  --home-nav-home-width: var(--home-bottom-icon-size);
+  --home-nav-home-height: var(--home-bottom-icon-size);
+  --home-nav-home-x: 0px;
+  --home-nav-home-y: 0px;
+
+  /* PLUS — ROZMĚRY A POLOHA */
+  --home-nav-plus-width: var(--home-bottom-icon-size);
+  --home-nav-plus-height: var(--home-bottom-icon-size);
+  --home-nav-plus-x: 0px;
+  --home-nav-plus-y: 0px;
+
+  /* USER — ROZMĚRY A POLOHA */
+  --home-nav-user-width: var(--home-bottom-icon-size);
+  --home-nav-user-height: var(--home-bottom-icon-size);
+  --home-nav-user-x: 0px;
+  --home-nav-user-y: 0px;
+
+  /* ROZBALOVACÍ MENU — ROZMĚRY A TYPOGRAFIE */
+  --home-panel-width: 75vw;
+  --home-panel-max-width: 360px;
+  --home-panel-pad-x: 20px;
+  --home-panel-pad-y: 16px;
+  --home-panel-item-height: 48px;
+  --home-panel-item-pad-y: 12px;
+  --home-panel-font-size: 15px;
+  --home-panel-font-weight: 500;
+  --home-panel-letter-spacing: .08em;
 }
-*,*::before,*::after {box-sizing:border-box}
-html {color-scheme:light}
-body {margin:0;background:var(--home-bg);color:var(--home-ink);font-family:Barlow,Arial,sans-serif}
-.home-header,.home-bottom {position:fixed;left:0;right:0;z-index:20;background:var(--home-bg);display:grid;align-items:center}
-.home-header {top:0;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));height:calc(var(--home-header-height) + env(safe-area-inset-top));grid-template-columns:44px minmax(0,1fr) 44px;border-bottom:var(--home-line)}
-.home-logo {justify-self:center;display:flex;align-items:center;justify-content:center;min-width:0;width:100%;max-width:220px}
-.home-logo img {display:block;width:100%;height:44px;object-fit:contain}
-.home-control {display:grid;place-items:center;justify-self:center;width:44px;height:44px;border:0;padding:0;background:transparent;color:var(--home-ink);cursor:pointer;text-decoration:none}
-.home-control img,.home-control svg {width:var(--home-icon-size);height:var(--home-icon-size);display:block}
-.home-control img {filter:brightness(0)}
-.home-control svg {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
-.home-control:disabled {opacity:1;cursor:default}
-.home-control:focus-visible,.home-logo:focus-visible {outline:2px solid #0046FC;outline-offset:2px}
-/* Keep the touch target fixed; animate only the two strokes. */
-.home-control,.home-logo,.home-menu button {-webkit-tap-highlight-color:transparent}
-.home-control:active,.home-menu button:active {background:transparent;box-shadow:none}
-.home-control:focus:not(:focus-visible),.home-logo:focus:not(:focus-visible),.home-menu button:focus:not(:focus-visible) {outline:none}
-#home-menu-toggle .home-menu-glyph {width:32px;height:24px;overflow:visible}
-#home-menu-toggle .menu-line {transform-box:view-box;transition:transform 340ms cubic-bezier(.22,1,.36,1)}
-#home-menu-toggle .menu-line-top {transform-origin:16px 8px}
-#home-menu-toggle .menu-line-bottom {transform-origin:16px 16px}
-#home-menu-toggle[aria-expanded=true] .menu-line-top {transform:translateY(4px) rotate(45deg) scaleX(.68)}
-#home-menu-toggle[aria-expanded=true] .menu-line-bottom {transform:translateY(-4px) rotate(-45deg) scaleX(.68)}
-@media (prefers-reduced-motion:reduce) {#home-menu-toggle .menu-line {transition:none}}
-.home-bottom {bottom:var(--home-bottom-offset);height:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));padding:0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));grid-template-columns:repeat(3,44px);justify-content:space-between;border-top:1px solid transparent}
-.home-bottom::before {content:"";position:absolute;top:5px;left:0;right:0;border-top:var(--home-line);pointer-events:none}
-.home-bottom>:first-child {justify-self:start}
-.home-bottom>:last-child {justify-self:end}
-.home-content {min-height:100vh;min-height:100dvh;padding-top:calc(var(--home-header-height) + env(safe-area-inset-top));padding-bottom:calc(var(--home-bottom-height) + env(safe-area-inset-bottom))}
-.home-menu {position:fixed;z-index:19;right:0;top:calc(var(--home-header-height) + env(safe-area-inset-top));width:min(75vw,360px);max-height:calc(100dvh - var(--home-header-height) - var(--home-bottom-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;background:var(--home-bg);border-left:var(--home-line);border-bottom:var(--home-line);padding:16px 20px}
-.home-menu[hidden] {display:none}
-.home-menu button {display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;color:var(--home-ink);font:500 15px/1.4 Barlow,Arial,sans-serif;letter-spacing:.08em;padding:12px 0;opacity:1}
 
-.home-bottom .home-control img {width:var(--home-bottom-icon-size);height:var(--home-bottom-icon-size)}
+/* PIXELOVÉ POSUNY: X záporné = doleva, kladné = doprava.
+   Y záporné = nahoru, kladné = dolů.
+   Posouvá se pouze grafika, nikoli klikací plocha. */
 
-#home-search svg {stroke-width:var(--home-search-stroke)}
-#home-menu-toggle svg {stroke-width:var(--home-menu-stroke)}
+/* =========================================================
+   ZÁKLAD / RESET
+   ========================================================= */
+
+*,*::before,*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--home-bg);
+  color: var(--home-ink);
+  font-family: var(--home-font);
+}
+
+/* =========================================================
+   NAVBAR — SPOLEČNÝ KONTEJNER
+   ========================================================= */
+
+.home-header,.home-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--home-bg);
+  display: grid;
+  align-items: center;
+}
+
+/* =========================================================
+   HORNÍ NAVBAR
+   ========================================================= */
+
+.home-header {
+  top: 0;
+  padding: env(safe-area-inset-top) max(var(--home-header-pad-x),env(safe-area-inset-right)) 0 max(var(--home-header-pad-x),env(safe-area-inset-left));
+  height: calc(var(--home-header-height) + env(safe-area-inset-top));
+  grid-template-columns: var(--home-control-box) minmax(0,1fr) var(--home-control-box);
+  border-bottom: var(--home-line);
+}
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.home-logo {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--home-logo-width);
+}
+
+.home-logo img {
+  display: block;
+  width: 100%;
+  height: var(--home-logo-height);
+  object-fit: contain;
+  transform: translate(var(--home-logo-x),var(--home-logo-y));
+}
+
+/* =========================================================
+   OVLÁDACÍ PRVKY / TOUCH / FOCUS
+   ========================================================= */
+
+.home-control {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: var(--home-control-box);
+  height: var(--home-control-box);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--home-ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-control img,.home-control svg {
+  width: var(--home-icon-size);
+  height: var(--home-icon-size);
+  display: block;
+}
+
+.home-control img {
+  filter: brightness(0);
+}
+
+.home-control svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.home-control:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.home-control:focus-visible,.home-logo:focus-visible {
+  outline: 2px solid #0046FC;
+  outline-offset: 2px;
+}
+
+.home-control,.home-logo,.home-menu button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-control:active,.home-menu button:active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-control:focus:not(:focus-visible),.home-logo:focus:not(:focus-visible),.home-menu button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+#home-search svg {
+  width: var(--home-search-width);
+  height: var(--home-search-height);
+  stroke-width: var(--home-search-stroke);
+  transform: translate(var(--home-search-x),var(--home-search-y));
+}
+
+/* =========================================================
+   HAMBURGER / ANIMACE
+   ========================================================= */
+
+#home-menu-toggle .home-menu-glyph {
+  width: var(--home-menu-width);
+  height: var(--home-menu-height);
+  overflow: visible;
+  transform: translate(var(--home-menu-x),var(--home-menu-y));
+}
+
+#home-menu-toggle .menu-line {
+  transform-box: view-box;
+  transition: transform var(--home-menu-duration) var(--home-menu-easing);
+}
+
+#home-menu-toggle .menu-line-top {
+  transform-origin: 16px 8px;
+}
+
+#home-menu-toggle .menu-line-bottom {
+  transform-origin: 16px 16px;
+}
+
+#home-menu-toggle[aria-expanded=true] .menu-line-top {
+  transform: translateY(4px) rotate(45deg) scaleX(var(--home-menu-cross-scale));
+}
+
+#home-menu-toggle[aria-expanded=true] .menu-line-bottom {
+  transform: translateY(-4px) rotate(-45deg) scaleX(var(--home-menu-cross-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home-menu-toggle .menu-line {
+    transition: none;
+  }
+}
+
+#home-menu-toggle svg {
+  stroke-width: var(--home-menu-stroke);
+}
+
+/* =========================================================
+   SPODNÍ NAVBAR
+   ========================================================= */
+
+.home-bottom {
+  bottom: var(--home-bottom-offset);
+  height: calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
+  padding: 0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));
+  grid-template-columns: repeat(3,var(--home-control-box));
+  justify-content: space-between;
+  border-top: 1px solid transparent;
+}
+
+.home-bottom::before {
+  content: "";
+  position: absolute;
+  top: var(--home-bottom-line-y);
+  left: 0;
+  right: 0;
+  border-top: var(--home-line);
+  pointer-events: none;
+}
+
+.home-bottom>:first-child {
+  justify-self: start;
+}
+
+.home-bottom>:last-child {
+  justify-self: end;
+}
+
+.home-bottom .home-control img {
+  width: var(--home-bottom-icon-size);
+  height: var(--home-bottom-icon-size);
+}
+
+/* HOME — samostatná velikost a pixelový posun */
+.home-bottom > .home-control:first-child img {
+  width: var(--home-nav-home-width);
+  height: var(--home-nav-home-height);
+  transform: translate(var(--home-nav-home-x), var(--home-nav-home-y));
+}
+
+/* PLUS — samostatná velikost a pixelový posun */
+.home-bottom > .home-control:nth-child(2) img {
+  width: var(--home-nav-plus-width);
+  height: var(--home-nav-plus-height);
+  transform: translate(var(--home-nav-plus-x), var(--home-nav-plus-y));
+}
+
+/* USER — samostatná velikost a pixelový posun */
+.home-bottom > .home-control:last-child img {
+  width: var(--home-nav-user-width);
+  height: var(--home-nav-user-height);
+  transform: translate(var(--home-nav-user-x), var(--home-nav-user-y));
+}
+
+/* =========================================================
+   OBSAH HOME
+   ========================================================= */
+
+.home-content {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(var(--home-header-height) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
+}
+
+/* =========================================================
+   ROZBALOVACÍ MENU
+   ========================================================= */
+
+.home-menu {
+  position: fixed;
+  z-index: 19;
+  right: 0;
+  top: calc(var(--home-header-height) + env(safe-area-inset-top));
+  width: min(var(--home-panel-width),var(--home-panel-max-width));
+  max-height: calc(100dvh - var(--home-header-height) - var(--home-bottom-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  background: var(--home-bg);
+  border-left: var(--home-line);
+  border-bottom: var(--home-line);
+  padding: var(--home-panel-pad-y) var(--home-panel-pad-x);
+}
+
+.home-menu[hidden] {
+  display: none;
+}
+
+.home-menu button {
+  display: block;
+  width: 100%;
+  min-height: var(--home-panel-item-height);
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--home-ink);
+  font: var(--home-panel-font-weight) var(--home-panel-font-size)/1.4 var(--home-font);
+  letter-spacing: var(--home-panel-letter-spacing);
+  padding: var(--home-panel-item-pad-y) 0;
+  opacity: 1;
+}
+
