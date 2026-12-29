@@ -29,6 +29,14 @@
    ROOT BACKGROUND CLEANUP
    ========================================================= */
 
+/* Tmavé plátno pro spodní systémovou oblast Safari; obsah HOME zůstává světlý. */
+html:has(.cookie-sheet.is-visible:not(.is-closing)) {
+  background:var(--cookieSheetBackground) !important;
+}
+body:has(.cookie-sheet.is-visible:not(.is-closing)) {
+  background:#FAF9F6 !important;
+}
+
 
 
 /* =========================================================
@@ -50,6 +58,7 @@ body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom * {
 body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom::before,
 body:has(.cookie-sheet.is-visible:not(.is-closing)) .home-bottom::after {
   background: var(--cookieSheetBackground) !important;
+  border-color:transparent !important;
 }
 
 /* =========================================================

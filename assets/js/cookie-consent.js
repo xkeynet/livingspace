@@ -21,7 +21,8 @@
     controls.forEach(el => { el.inert = true; });
     document.body.style.overflow = 'hidden';
     backdrop.hidden = false;
-    // Horní část stránky a systémová barva zůstávají světlé.
+    // Safari: tmavá systémová oblast při otevřené kartě.
+    theme?.setAttribute('content', '#101114');
     requestAnimationFrame(() => {
       sheet.classList.add('is-visible');
       sheet.setAttribute('tabindex', '-1');
@@ -50,5 +51,15 @@
     if(event.shiftKey && (document.activeElement === items[0] || document.activeElement === sheet)) {event.preventDefault();items.at(-1).focus();}
     else if(!event.shiftKey && document.activeElement === items.at(-1)) {event.preventDefault();items[0].focus();}
   });
-  setTimeout(show,REVEAL_DELAY);
+  // Návrat z pravidel přes historii Safari nesmí obnovit starou kartu.
+  window.addEventListener('pageshow', () => {
+    let saved;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    if (sheet.classList.contains('is-visible') && (saved === 'accept_all' || saved === 'decline_optional')) complete(saved);
+  });
+  setTimeout(() => {
+    let saved;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    if (saved !== 'accept_all' && saved !== 'decline_optional') show();
+  },REVEAL_DELAY);
 })();

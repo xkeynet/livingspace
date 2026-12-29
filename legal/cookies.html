@@ -537,7 +537,8 @@ window.addEventListener("load", () => {
             }
           });
         }
-        status.textContent = value === 'accept_all' ? 'Analytické cookies jsou povoleny.' : 'Analytické cookies jsou odmítnuty.';
+        // Nové načtení HOME použije uloženou volbu ještě před inicializací GA4.
+        window.location.replace('/');
       } catch {
         status.textContent = 'Volbu se nepodařilo uložit. Zkontrolujte nastavení prohlížeče.';
       }
