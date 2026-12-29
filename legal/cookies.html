@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#101114">
+<title>Pravidla cookies – LIVINGSPACE</title>
 
+<style>
+:root{
+  --bg:#101114;
+  --text:#D6D6D6;
+  --muted:#D6D6D6;
+  --link:#D6D6D6;
+  --rule:rgba(255,255,255,0.10);
+
+  /* mikro-rytmus pro UI (header/hr) */
+  --gap:4px;
+
+  /* ✅ JEDINÁ “VELKÁ” MEZERA – JEN MEZI SEKCEMI */
+  --section-gap:16px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+  font-size:14px;
+  line-height:1.45;
+  padding:18px 14px 34px;
+  -webkit-text-size-adjust:100%;
+}
+
+.wrap{
+  max-width:44ch;
+  margin:0 auto;
+}
+
+/* ===== TOPBAR: šipka vlevo + title přesně uprostřed ===== */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 20px;
+}
+
+.back-slot,
+.right-slot{
+  width:34px;
+  height:28px;
+  display:flex;
+  align-items:center;
+}
+
+.back-slot{
+  justify-content:flex-start;
+}
+
+.right-slot{
+  justify-content:flex-end;
+}
+
+.back{
+  width:28px;
+  height:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* systémová caret-left (hranatá) bez ikon */
+.back::before{
+  content:"";
+  width:12px;
+  height:12px;
+
+  border-top:2px solid #fff;
+  border-left:2px solid #fff;
+
+  transform-origin:50% 50%;
+  transform:rotate(135deg) translateZ(0);
+
+  will-change:transform;
+  backface-visibility:hidden;
+}
+
+/* po 2 sekundách: 2 kolečka + konec “zpět” (doleva) */
+.back.spin::before{
+  animation:arrowSpin 1600ms cubic-bezier(.14,.92,.18,1) forwards;
+}
+
+/* 900° = 720° (2 spiny) + 180° (otočení na “back”) */
+@keyframes arrowSpin{
+  0%{
+    transform:rotate(135deg) translateZ(0);
+  }
+
+  100%{
+    transform:rotate(1035deg) translateZ(0);
+  }
+}
+
+/* title v jedné řadě se šipkou */
+.topbar h1{
+  flex:1;
+  margin:0;
+  font-size:14px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:0;
+  text-align:center;
+}
+
+/* Last updated */
+.last-updated{
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 var(--gap);
+}
+
+.hr{
+  height:1px;
+  background:var(--rule);
+  margin:var(--gap) 0 var(--gap);
+}
+
+/* Sekční nadpis: mezera jen NAD, žádná POD */
+.sec-title{
+  font-weight:700;
+  color:var(--text);
+  margin:var(--section-gap) 0 0;
+  font-size:14px;
+}
+
+/* první sekce nezačne příliš nízko po HR */
+#legalRender .sec-title:first-of-type{
+  margin-top:var(--gap);
+}
+
+/* Legal wall: uvnitř sekce bez mezer */
+p{
+  margin:0;
+}
+
+/* Listy bez nadbytečných vertikálních mezer */
+ul{
+  margin:0;
+  padding:0;
+  list-style:disc;
+  list-style-position:inside;
+}
+
+li{
+  margin:0 0 4px;
+  padding:0;
+}
+
+a{
+  color:var(--link);
+  text-decoration:underline;
+  text-underline-offset:2px;
+  word-break:break-word;
+}
+
+/* Zdrojový text se po renderu skryje */
+#legalSource{
+  display:block;
+  margin:0;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-family:inherit;
+  color:var(--text);
+  background:transparent;
+  border:0;
+}
+
+#legalRender{
+  margin-top:18px;
+}
+
+/* Footer */
+.legal-footer{
+  margin-top:var(--section-gap);
+}
+
+.service-provider-title{
+  color:var(--text);
+  font-weight:400;
+  margin:0;
+}
+
+.legal-entity{
+  color:var(--text);
+  font-weight:700;
+  margin:0;
+}
+
+.legal-footer-line{
+  margin:0;
+}
+
+@media (min-width:860px){
+  body{
+    font-size:14px;
+  }
+
+  .topbar h1{
+    font-size:18px;
+  }
+
+  .sec-title{
+    font-size:14px;
+  }
+}
+/* Správa souhlasu — stejný vizuální jazyk jako karta cookies. */
+.consent-settings{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+.consent-settings button{flex:1;min-height:44px;background:#fff;color:#000;border:0;border-radius:2px;font:inherit;font-weight:700;cursor:pointer}
+.consent-settings button:focus-visible{text-decoration:underline}
+#consentStatus{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.back.spin::before{animation:none;transform:rotate(315deg)}}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <div class="topbar">
+    <div class="back-slot">
+      <a class="back" href="/" aria-label="Zpět na úvod"></a>
+    </div>
+
+    <h1>Pravidla cookies</h1>
+
+    <div class="right-slot"></div>
+  </div>
+
+  <div class="last-updated" id="lastUpdated">
+    Poslední aktualizace: 29. prosince 2026
+  </div>
+
+  <div class="hr"></div>
+
+  <pre id="legalSource">
+PRAVIDLA COOKIES
+
+1. Úvod
+Tato pravidla vysvětlují, jak LIVINGSPACE používá soubory cookie, místní úložiště a podobné technologie na webu https://livingspace.cz/ a jeho souvisejících stránkách a službách.
+
+2. Co jsou soubory cookie
+Soubory cookie jsou malé textové soubory ukládané do vašeho zařízení při návštěvě webu.
+Mohou sloužit k zapamatování nastavení, zabezpečení, měření návštěvnosti a zlepšování uživatelského prostředí.
+Mezi podobné technologie patří místní a relační úložiště, měřicí značky a skripty.
+
+3. Účely používání
+LIVINGSPACE používá tyto technologie zejména k následujícím účelům:
+• Zajištění funkčnosti a bezpečnosti webu.
+• Zapamatování volby týkající se cookies.
+• Měření návštěvnosti a technického výkonu.
+• Zlepšování obsahu a uživatelského prostředí.
+
+4. Nezbytné technologie
+Nezbytné technologie slouží k zajištění požadovaných funkcí webu a zapamatování vašeho rozhodnutí o cookies. Nevyžadují souhlas, pokud jsou skutečně nezbytné pro poskytování požadované služby.
+
+5. Analytické cookies
+LIVINGSPACE využívá Google Analytics 4 k měření návštěvnosti. Analytické cookies jsou povoleny až po udělení souhlasu.
+Analytika může zpracovávat například:
+• Navštívené stránky a interakce.
+• Typ zařízení, prohlížeče a operačního systému.
+• Přibližnou polohu a zdroj návštěvy.
+Před udělením souhlasu a po odmítnutí může Google Consent Mode odesílat měřicí signály bez analytických cookies. Tyto signály mohou obsahovat technické údaje a informace o návštěvě. Neznamená to automaticky anonymní zpracování.
+Informace o zpracování údajů společností Google: https://policies.google.com/privacy
+
+6. Místní úložiště
+Volba souhlasu se ukládá do místního úložiště prohlížeče pod klíčem livingspace_cookie_consent. Zůstává uložena do její změny nebo vymazání dat webu.
+
+7. Služby třetích stran
+Web využívá analytickou službu Google. Externí odkazy a případný vložený obsah mohou podléhat pravidlům příslušných poskytovatelů. Informace o jejich zpracování údajů naleznete v jejich zásadách ochrany soukromí.
+
+8. Reklama a partnerské odkazy
+Reklamní cookies a personalizace reklam nejsou v současné konfiguraci povoleny. Před zavedením dalších volitelných technologií budou tato pravidla a mechanismus souhlasu odpovídajícím způsobem aktualizovány.
+
+9. Doba uložení
+Doba uložení analytických cookies závisí na konfiguraci Google Analytics a nastavení prohlížeče. Přehled používaných cookies poskytuje Google na https://developers.google.com/analytics/devguides/collection/ga4/cookie-usage
+
+10. Správa cookies
+Ve svém prohlížeči můžete:
+• Zobrazit a odstranit uložené cookies.
+• Blokovat cookies jednotlivých webů.
+• Blokovat cookies třetích stran.
+• Vymazat místní úložiště a data webu.
+Omezení nezbytných technologií může ovlivnit některé funkce webu.
+
+11. Nastavení prohlížeče
+Možnosti správy cookies jsou obvykle dostupné v nastavení soukromí a zabezpečení prohlížeče. Podrobnosti najdete v jeho nápovědě.
+
+12. Souhlas a jeho odvolání
+Volitelné analytické cookies můžete povolit nebo odmítnout. Souhlas můžete kdykoli změnit pomocí tlačítek pod těmito pravidly. Odvolání souhlasu nemá vliv na zákonnost předchozího zpracování.
+
+13. Změny pravidel
+Tato pravidla mohou být aktualizována v návaznosti na technické, provozní nebo právní změny. Aktuální znění bude vždy zveřejněno na této stránce.
+
+14. Kontakt
+Dotazy týkající se cookies a podobných technologií nám můžete zaslat na níže uvedený kontakt.
+
+Poskytovatel služby:
+LIVINGSPACE ČELADNÁ
+Čeladná 858, 73912
+🇨🇿 Czech Republic
+E-mail: redakce@livingspace.cz
+  </pre>
+
+  <div id="legalRender" aria-label="Pravidla cookies"></div>
+
+  <div class="consent-settings" aria-label="Změna souhlasu s cookies">
+    <button type="button" data-choice="decline_optional">Odmítnout</button>
+    <button type="button" data-choice="accept_all">Povolit</button>
+  </div>
+  <p id="consentStatus" role="status"></p>
+</main>
+
+<script>
+(function(){
+  const src = document.getElementById('legalSource');
+  const out = document.getElementById('legalRender');
+  const lastUpdatedEl = document.getElementById('lastUpdated');
+
+  if(!src || !out) return;
+
+  let raw = src.textContent || "";
+
+  raw = raw
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+
+  raw = raw.replace(/^\s+/gm, (match) => {
+    return match.length >= 2 ? "" : match;
+  });
+
+  const esc = (value) => value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+
+  const linkify = (escaped) => escaped.replace(
+    /(https?:\/\/[^\s<]+[^\s<\.)\],;:"'!?])/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+
+  const isBullet = (line) => /^[•●\-–—*]\s+/.test(line);
+
+  const stripBullet = (line) => {
+    return line.replace(/^[•●\-–—*]\s+/, "");
+  };
+
+  const headingMatch = (line) => {
+    return line.match(/^(\d+(?:\.\d+)*)(?:[.)])?\s+(.+)$/);
+  };
+
+  const lines = raw
+    .split("\n")
+    .map((line) => line.trimRight());
+
+  const html = [];
+
+  let inList = false;
+  let inFooter = false;
+  let footerEntityDone = false;
+
+  const flushList = () => {
+    if(!inList) return;
+
+    html.push("</ul>");
+    inList = false;
+  };
+
+  const trySetLastUpdated = (line) => {
+    const match = line.match(/^Last updated:\s*(.+)\s*$/i);
+
+    if(!match || !lastUpdatedEl) return false;
+
+    lastUpdatedEl.textContent = "Last updated: " + match[1];
+    return true;
+  };
+
+  for(let i = 0; i < lines.length; i++){
+    const lineRaw = lines[i];
+    const line = lineRaw.trim();
+
+    if(!line){
+      flushList();
+      continue;
+    }
+
+    const low = line.toLowerCase();
+
+    if(
+      low === "privacy policy" ||
+      low === "terms and conditions" ||
+      low === "pravidla cookies"
+    ){
+      continue;
+    }
+
+    if(trySetLastUpdated(line)){
+      continue;
+    }
+
+    if(low === "poskytovatel služby:"){
+      flushList();
+
+      inFooter = true;
+      footerEntityDone = false;
+
+      html.push('<div class="legal-footer">');
+      html.push(
+        '<p class="service-provider-title">' +
+        esc(line) +
+        '</p>'
+      );
+
+      continue;
+    }
+
+    if(inFooter){
+      flushList();
+
+      /*
+       * První neprázdný řádek za "Service Provider:"
+       * se vždy vykreslí tučně jako název společnosti.
+       * Parser už není závislý na starém ani konkrétním názvu.
+       */
+      if(!footerEntityDone){
+        html.push(
+          '<div class="legal-entity">' +
+          esc(line) +
+          '</div>'
+        );
+
+        footerEntityDone = true;
+        continue;
+      }
+
+      html.push(
+        '<p class="legal-footer-line">' +
+        esc(line) +
+        '</p>'
+      );
+
+      continue;
+    }
+
+    const heading = headingMatch(line);
+
+    if(heading){
+      flushList();
+
+      const normalized = heading[1] + ". " + heading[2];
+
+      html.push(
+        '<div class="sec-title">' +
+        linkify(esc(normalized)) +
+        '</div>'
+      );
+
+      continue;
+    }
+
+    if(isBullet(line)){
+      if(!inList){
+        html.push("<ul>");
+        inList = true;
+      }
+
+      const item = stripBullet(line).trim();
+
+      html.push(
+        "<li>" +
+        linkify(esc(item)) +
+        "</li>"
+      );
+
+      continue;
+    }
+
+    flushList();
+
+    html.push(
+      "<p>" +
+      linkify(esc(line)) +
+      "</p>"
+    );
+  }
+
+  flushList();
+
+  if(inFooter){
+    html.push("</div>");
+  }
+
+  src.style.display = "none";
+  out.innerHTML = html.join("\n");
+})();
+</script>
+
+<script>
+window.addEventListener("load", () => {
+  const back = document.querySelector(".back");
+
+  if(!back) return;
+
+  setTimeout(() => {
+    back.classList.add("spin");
+  }, 2000);
+});
+</script>
+
+<script>
+(() => {
+  const key = 'livingspace_cookie_consent';
+  const status = document.getElementById('consentStatus');
+  document.querySelectorAll('[data-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      const value = button.dataset.choice;
+      try {
+        localStorage.setItem(key, value);
+        if (value === 'decline_optional') {
+          document.cookie.split(';').map(s => s.split('=')[0].trim()).filter(n => /^_ga(?:_|$)/.test(n)).forEach(name => {
+            for (const domain of ['', '; Domain=livingspace.cz', '; Domain=.livingspace.cz']) {
+              document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+            }
+          });
+        }
+        status.textContent = value === 'accept_all' ? 'Analytické cookies jsou povoleny.' : 'Analytické cookies jsou odmítnuty.';
+      } catch {
+        status.textContent = 'Volbu se nepodařilo uložit. Zkontrolujte nastavení prohlížeče.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
