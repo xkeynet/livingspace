@@ -12,7 +12,34 @@
   list.className = 'ls-main';
   let active = null;
   let generation = 0;
+  /* VIDEO — přehrávání pouze v otevřeném článku a ve viditelné oblasti. */
+  let observer = null;
+  const stopVideos = () => {
+    observer?.disconnect();
+    observer = null;
+    list.querySelectorAll('video').forEach(video => video.pause());
+  };
+  const startVideos = panel => {
+    const videos = panel.querySelectorAll('video[data-src]');
+    if (!videos.length) return;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target;
+        if (entry.isIntersecting && active?.panel === panel && !document.hidden) {
+          video.muted = true;
+          if (!video.hasAttribute('src')) video.src = video.dataset.src;
+          video.play().catch(() => {});
+        } else video.pause();
+      }
+    }, {threshold:0.25});
+    videos.forEach(video => observer.observe(video));
+  };
+  document.addEventListener('visibilitychange', () => {
+    stopVideos();
+    if (!document.hidden && active) startVideos(active.panel);
+  });
   const close = () => {
+    stopVideos();
     generation++;
     if (active) {
       active.panel.hidden = true;
@@ -62,10 +89,13 @@
             active.panel.hidden = true;
             active.button.setAttribute('aria-expanded','false');
           }
+          stopVideos();
           active = {panel,button};
           for (const other of list.children) other.hidden = other !== card;
           panel.hidden = false;
           button.setAttribute('aria-expanded','true');
+          window.scrollTo(0,0);
+          startVideos(panel);
         } catch (error) {
           console.error('MAIN:',error);
           if (token === generation) {

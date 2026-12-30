@@ -30,3 +30,6 @@
 .ls-reading figure {margin:var(--article-photo-gap) 0;}
 .ls-reading section {margin-top:var(--article-section-gap);}
 .ls-main [hidden] {display:none!important;}
+
+/* VIDEO — stejná geometrie jako fotografie, bez ořezu. */
+.ls-reading video {display:block;width:100%;height:auto;border-radius:0;object-fit:contain;}

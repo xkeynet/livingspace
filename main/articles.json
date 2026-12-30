@@ -9,6 +9,15 @@
       "width": 2560,
       "height": 1920,
       "content": "/main/articles/0001/0001.html"
+    },
+    {
+      "id": "0002",
+      "title": "BOSE: Když se věda promění v zážitek ze zvuku",
+      "cover": "/assets/pics/bose1.jpg",
+      "coverAlt": "Detail logotypu Bose na reproduktorové mřížce",
+      "width": 1536,
+      "height": 866,
+      "content": "/main/articles/0002/0002.html"
     }
   ]
 }
