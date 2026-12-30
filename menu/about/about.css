@@ -33,7 +33,7 @@
   --heroTitleWeight:700;
   --heroTitleStroke:0.6px; /* OPTICKÉ ZESÍLENÍ NAD NATIVNÍ VÁHU FONTU */
   --heroLetterSpacing:1px; /* JEDNOTNÝ ROZESTUP PÍSMEN SLOGANU */
-  --heroLineHeight:0.95;
+  --heroLineHeight:0.78; /* TĚSNÉ ŘÁDKOVÁNÍ SLOGANU */
   --heroLineGap:0px;
   --contentMinH:200vh; /* DOČASNÁ PLOCHA PRO TEST SCROLLOVÁNÍ */
 }
