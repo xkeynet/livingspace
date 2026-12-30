@@ -371,7 +371,7 @@ body {
   width:min(var(--home-panel-width),var(--home-panel-max-width));
   max-height:calc(100dvh - var(--home-header-height) - var(--home-bottom-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow:auto;
-  background:var(--home-bg);
+  background:rgba(250,249,246,.90); /* KRYTÍ KARTY MENU 90 % */
   border-left:var(--home-line);
   border-bottom:var(--home-line);
   padding:var(--home-panel-pad-y) var(--home-panel-pad-x);
