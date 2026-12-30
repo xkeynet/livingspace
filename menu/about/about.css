@@ -26,7 +26,7 @@
   --arrowDuration:1600ms;
   --arrowEasing:cubic-bezier(.14,.92,.18,1);
   /* HERO — SLOGAN / SAMOSTATNÉ NASTAVENÍ */
-  --heroGap:150px; /* OD SPODNÍ HRANY PLOVOUCÍHO RÁMEČKU */
+  --heroGap:140px; /* OD SPODNÍ HRANY PLOVOUCÍHO RÁMEČKU */
   --heroPadX:14px;
   --heroTitleColor:#000000;
   --heroTitleSize:72px;
@@ -35,6 +35,8 @@
   --heroLetterSpacing:1px; /* JEDNOTNÝ ROZESTUP PÍSMEN SLOGANU */
   --heroLineHeight:0.78; /* TĚSNÉ ŘÁDKOVÁNÍ SLOGANU */
   --heroLineGap:0px;
+  --heroSecondX:9px; /* + DOPRAVA / - DOLEVA */
+  --heroSecondY:-5px; /* - NAHORU / + DOLŮ */
   --contentMinH:200vh; /* DOČASNÁ PLOCHA PRO TEST SCROLLOVÁNÍ */
 }
 
@@ -158,3 +160,6 @@ body { background:transparent; }
 /* INDIVIDUÁLNÍ KOREKCE — ID = ŘÁDEK A POZICE ZNAKU VČETNĚ MEZER.
    --left/--right = odsazení; --x/--y = posun bez změny toku;
    --size = velikost; --weight = váha; --stroke = zesílení; --sx/--sy = měřítko. */
+
+/* OPTICKÉ ZAROVNÁNÍ DRUHÉHO ŘÁDKU */
+.hero-title > .hero-line:nth-child(2) { transform:translate(var(--heroSecondX),var(--heroSecondY)); }
