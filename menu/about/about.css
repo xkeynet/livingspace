@@ -163,3 +163,6 @@ body { background:transparent; }
 
 /* OPTICKÉ ZAROVNÁNÍ DRUHÉHO ŘÁDKU */
 .hero-title > .hero-line:nth-child(2) { transform:translate(var(--heroSecondX),var(--heroSecondY)); }
+
+/* OPTICKÝ POSUN SLOVA VÁŠ — OSTATNÍ ZNAKY BEZE ZMĚNY */
+#hero-1-1, #hero-1-2, #hero-1-3 { --x:6px; }
