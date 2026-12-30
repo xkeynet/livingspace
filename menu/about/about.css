@@ -35,8 +35,8 @@
   --heroLetterSpacing:1px; /* JEDNOTNÝ ROZESTUP PÍSMEN SLOGANU */
   --heroLineHeight:0.78; /* TĚSNÉ ŘÁDKOVÁNÍ SLOGANU */
   --heroLineGap:0px;
-  --heroSecondX:9px; /* + DOPRAVA / - DOLEVA */
-  --heroSecondY:-5px; /* - NAHORU / + DOLŮ */
+  --heroSecondX:3px; /* + DOPRAVA / - DOLEVA */
+  --heroSecondY:-11px; /* - NAHORU / + DOLŮ */
   --contentMinH:200vh; /* DOČASNÁ PLOCHA PRO TEST SCROLLOVÁNÍ */
 }
 
