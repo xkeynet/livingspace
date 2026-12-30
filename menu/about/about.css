@@ -1,0 +1,160 @@
+/* =========================================================
+   LIVINGSPACE — ABOUT / FLOATING HEADER
+   ========================================================= */
+
+:root {
+  --menuBackground:#FAF9F6;
+  --headerBackground:rgba(250,249,246,.90);
+  --headerTop:62px; /* VOLNÝ PROSTOR NAD PLOVOUCÍM RÁMEČKEM */
+  --headerPadX:14px;
+  --headerH:44px; /* NEZÁVISLÁ VÝŠKA VNITŘNÍHO ŘÁDKU LIŠTY */
+  --headerSlotW:34px;
+  --headerMaxW:616px;
+  --framePadY:4px;
+  --framePadX:10px;
+  --frameStroke:1px;
+  --frameBorder:#000000;
+  --frameRadius:8px;
+  --arrowW:12px;
+  --arrowH:12px;
+  --arrowStroke:2px;
+  --arrowX:0px; /* - = DOLEVA / + = DOPRAVA */
+  --arrowY:0px; /* - = NAHORU / + = DOLŮ */
+  --logoSize:220px;
+  --logoX:0px; /* - = DOLEVA / + = DOPRAVA */
+  --logoY:0px; /* - = NAHORU / + = DOLŮ */
+  --arrowDuration:1600ms;
+  --arrowEasing:cubic-bezier(.14,.92,.18,1);
+  /* HERO — SLOGAN / SAMOSTATNÉ NASTAVENÍ */
+  --heroGap:150px; /* OD SPODNÍ HRANY PLOVOUCÍHO RÁMEČKU */
+  --heroPadX:14px;
+  --heroTitleColor:#000000;
+  --heroTitleSize:36px;
+  --heroTitleWeight:700;
+  --heroTitleStroke:0.6px; /* OPTICKÉ ZESÍLENÍ NAD NATIVNÍ VÁHU FONTU */
+  --heroLetterSpacing:1px; /* JEDNOTNÝ ROZESTUP PÍSMEN SLOGANU */
+  --heroLineHeight:1.05;
+  --heroLineGap:4px;
+  --contentMinH:200vh; /* DOČASNÁ PLOCHA PRO TEST SCROLLOVÁNÍ */
+}
+
+* { box-sizing:border-box; }
+html, body {
+  margin:0;
+  min-height:100%;
+  color:#000;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+
+/* CELOPLOŠNÝ OBSAH — NATIVNÍ SCROLL DOKUMENTU, BEZ FIXNÍ HORNÍ LIŠTY */
+html { background:var(--menuBackground); }
+body { background:transparent; }
+
+/* PLOVOUCÍ HEADER — SAMOSTATNÁ VRSTVA NAD OBSAHEM */
+.menu-header {
+  position:fixed;
+  z-index:100;
+  top:calc(env(safe-area-inset-top,0px) + var(--headerTop));
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 2 * max(var(--headerPadX),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)));
+  max-width:var(--headerMaxW);
+  display:grid;
+  grid-template-columns:var(--headerSlotW) minmax(0,1fr) var(--headerSlotW);
+  grid-template-rows:var(--headerH);
+  align-items:center;
+  padding:var(--framePadY) var(--framePadX);
+  border:var(--frameStroke) solid var(--frameBorder);
+  border-radius:var(--frameRadius);
+  background:var(--headerBackground);
+}
+.menu-back {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  grid-column:1;
+  grid-row:1;
+  justify-self:start;
+  width:28px;
+  height:var(--headerH);
+  padding:0;
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.menu-back:focus-visible { outline:2px solid #000000; outline-offset:3px; }
+.menu-back::before {
+  content:"";
+  flex-shrink:0;
+  width:var(--arrowW);
+  height:var(--arrowH);
+  position:relative;
+  left:var(--arrowX);
+  top:var(--arrowY);
+  transform-origin:50% 50%;
+  border-top:var(--arrowStroke) solid #000;
+  border-left:var(--arrowStroke) solid #000;
+  transform:rotate(135deg) translateZ(0);
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.menu-logo {
+  display:block;
+  grid-column:2;
+  grid-row:1;
+  justify-self:center;
+  width:var(--logoSize);
+  max-width:min(100%, var(--logoSize));
+  height:auto;
+  object-fit:contain;
+  transform:translate(var(--logoX),var(--logoY));
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+/* ARROW SPIN — SHODNÉ S CARD */
+.menu-back.spin::before { animation:arrowSpin var(--arrowDuration) var(--arrowEasing) forwards; }
+@keyframes arrowSpin {
+  0% { transform:rotate(135deg) translateZ(0); }
+  100% { transform:rotate(1035deg) translateZ(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .menu-back::before, .menu-back.spin::before { animation:none; transform:rotate(315deg); }
+}
+
+/* OBSAH — DOČASNÁ SCROLLOVACÍ PLOCHA */
+.menu-content { min-height:var(--contentMinH); }
+/* BUDOUCÍ SEKCE MOHOU VYPLNIT CELÝ VIEWPORT VČETNĚ SAFE AREA.
+   ODSAZENÍ TEXTU ŘEŠÍ JEDNOTLIVÉ SEKCE, NIKOLIV PEVNÁ HORNÍ LIŠTA. */
+
+/* HERO — TRANSPARENTNÍ SEKCE / SLOGAN */
+.menu-hero {
+  background:transparent;
+  padding:calc(env(safe-area-inset-top,0px) + var(--headerTop) + var(--headerH) + 2 * var(--framePadY) + 2 * var(--frameStroke) + var(--heroGap)) var(--heroPadX) 0;
+}
+.hero-title {
+  margin:0 auto;
+  text-align:center;
+  align-items:center;
+  min-width:0;
+  color:var(--heroTitleColor);
+  font-family:"Chakra Petch",system-ui,sans-serif;
+  font-weight:var(--heroTitleWeight);
+  -webkit-text-stroke:var(--heroTitleStroke) currentColor;
+  letter-spacing:var(--heroLetterSpacing);
+  font-kerning:normal;
+  font-feature-settings:"kern" 1;
+  line-height:var(--heroLineHeight);
+  display:flex;
+  flex-direction:column;
+  gap:var(--heroLineGap);
+}
+.hero-title > .hero-line { display:flex; justify-content:center; align-items:baseline; white-space:pre; font-size:min(var(--heroTitleSize),calc((100vw - 2 * var(--heroPadX) - 15 * var(--heroLetterSpacing)) / 10.5)); }
+.hero-glyph { display:inline-block; flex:none; font-size:var(--size,1em); font-weight:var(--weight,var(--heroTitleWeight)); -webkit-text-stroke:var(--stroke,var(--heroTitleStroke)) currentColor; margin-left:var(--left,0px); margin-right:var(--right,0px); transform:translate(var(--x,0px),var(--y,0px)) scale(var(--sx,1),var(--sy,1)); transform-origin:center baseline; }
+.hero-space { white-space:pre; flex:none; }
+
+/* INDIVIDUÁLNÍ KOREKCE — ID = ŘÁDEK A POZICE ZNAKU VČETNĚ MEZER.
+   --left/--right = odsazení; --x/--y = posun bez změny toku;
+   --size = velikost; --weight = váha; --stroke = zesílení; --sx/--sy = měřítko. */

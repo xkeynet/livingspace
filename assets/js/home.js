@@ -8,6 +8,11 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
   };
+  const about = document.getElementById('home-about');
+  about?.addEventListener('click', () => {
+    setMenu(false);
+    window.location.assign('/menu/about/about.html');
+  });
   toggle.addEventListener('click', () => setMenu(menu.hidden));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !menu.hidden) {setMenu(false);toggle.focus();}
