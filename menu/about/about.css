@@ -29,12 +29,12 @@
   --heroGap:150px; /* OD SPODNÍ HRANY PLOVOUCÍHO RÁMEČKU */
   --heroPadX:14px;
   --heroTitleColor:#000000;
-  --heroTitleSize:36px;
+  --heroTitleSize:72px;
   --heroTitleWeight:700;
   --heroTitleStroke:0.6px; /* OPTICKÉ ZESÍLENÍ NAD NATIVNÍ VÁHU FONTU */
   --heroLetterSpacing:1px; /* JEDNOTNÝ ROZESTUP PÍSMEN SLOGANU */
-  --heroLineHeight:1.05;
-  --heroLineGap:4px;
+  --heroLineHeight:0.95;
+  --heroLineGap:0px;
   --contentMinH:200vh; /* DOČASNÁ PLOCHA PRO TEST SCROLLOVÁNÍ */
 }
 
@@ -151,7 +151,7 @@ body { background:transparent; }
   flex-direction:column;
   gap:var(--heroLineGap);
 }
-.hero-title > .hero-line { display:flex; justify-content:center; align-items:baseline; white-space:pre; font-size:min(var(--heroTitleSize),calc((100vw - 2 * var(--heroPadX) - 15 * var(--heroLetterSpacing)) / 10.5)); }
+.hero-title > .hero-line { display:flex; justify-content:center; align-items:baseline; white-space:pre; font-size:min(var(--heroTitleSize),calc((100vw - 2 * var(--heroPadX) - 11 * var(--heroLetterSpacing)) / 6.4)); }
 .hero-glyph { display:inline-block; flex:none; font-size:var(--size,1em); font-weight:var(--weight,var(--heroTitleWeight)); -webkit-text-stroke:var(--stroke,var(--heroTitleStroke)) currentColor; margin-left:var(--left,0px); margin-right:var(--right,0px); transform:translate(var(--x,0px),var(--y,0px)) scale(var(--sx,1),var(--sy,1)); transform-origin:center baseline; }
 .hero-space { white-space:pre; flex:none; }
 
