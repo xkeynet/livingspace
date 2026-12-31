@@ -2,6 +2,15 @@
   "version": 1,
   "articles": [
     {
+      "id": "0003",
+      "title": "Techly – když se televizor promění v malířské plátno",
+      "cover": "https://cdn.skizz.tv/livingspace/techly/001.webp",
+      "coverAlt": "Televizor s levandulovým polem na tripodu Techly",
+      "width": 2087,
+      "height": 1284,
+      "content": "/main/articles/0003/0003.html"
+    },
+    {
       "id": "0001",
       "title": "Dům na okraji Beskyd: bydlení s výhledem na beskydské vrcholy",
       "cover": "/assets/pics/0001.webp",
