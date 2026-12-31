@@ -469,6 +469,20 @@ body {
   width:var(--social-size);
   height:var(--social-size);
 }
+.home-footer-divider {
+  flex:0 0 1px;
+  height:var(--social-size);
+  background:rgba(255,255,255,.3);
+}
+
+/* Zvětšená dotyková plocha bez posunu ikon v řadě. */
+.home-footer-skizz {
+  display:grid;
+  place-items:center;
+  padding:10px;
+  margin:-10px;
+}
+
 .home-footer-legal {
   display:grid;
   justify-items:center;
