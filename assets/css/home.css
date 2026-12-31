@@ -457,8 +457,12 @@ body {
   text-align:center;
   font:500 13px/1.45 var(--home-font);
 }
-/* Na mobilu přidat pod poslední podtržení 30 px černé plochy. */
+/* Na mobilu přesunout 30 px z mezery za článkem pod poslední podtržení.
+   Celková délka stránky ani poloha spodní navigace se tím nemění. */
 @media (max-width: 600px) {
+  .home-content .ls-main {
+    padding-bottom:max(0px, calc(var(--article-end-gap) - 30px));
+  }
   .home-footer {
     padding-bottom:82px;
   }
