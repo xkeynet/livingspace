@@ -452,10 +452,10 @@ body {
   --social-gap:clamp(16px, 6.5vw, 30px);
   margin-bottom:calc(var(--home-bottom-height) + var(--home-bottom-offset) - var(--home-bottom-inset) + env(safe-area-inset-bottom));
   padding:48px 16px 52px;
-  background:var(--cookieSheetBackground, #101114);
+  background:#000000;
   color:#fff;
   text-align:center;
-  font:500 15px/1.45 var(--home-font);
+  font:500 13px/1.45 var(--home-font);
 }
 .home-footer p {margin:0;}
 .home-footer-social {
@@ -488,7 +488,7 @@ body {
   justify-items:center;
   gap:12px;
   margin-top:36px;
-  font-size:14px;
+  font-size:12px;
 }
 .home-footer-legal > * {
   color:inherit;
