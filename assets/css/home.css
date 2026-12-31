@@ -53,7 +53,7 @@
 
   --home-bottom-height:48px;                         /* VÝŠKA SPODNÍHO NAVBARU */
   --home-bottom-offset:-6px;                         /* POSUN NAVBARU: - = DOLŮ / + = NAHORU */
-  --home-bottom-pad-x:36px;                          /* BOČNÍ ODSAZENÍ SPODNÍHO NAVBARU */
+  --home-bottom-pad-x:14px;                          /* BOČNÍ ODSAZENÍ SPODNÍHO NAVBARU */
   --home-bottom-line-y:5px;                          /* POSUN LINKY: - = NAHORU / + = DOLŮ */
   --home-bottom-icon-size:26px;                      /* VÝCHOZÍ VELIKOST SPODNÍCH IKON */
 
