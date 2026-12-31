@@ -457,6 +457,12 @@ body {
   text-align:center;
   font:500 13px/1.45 var(--home-font);
 }
+/* Na mobilu přidat pod poslední podtržení 30 px černé plochy. */
+@media (max-width: 600px) {
+  .home-footer {
+    padding-bottom:82px;
+  }
+}
 .home-footer p {margin:0;}
 .home-footer-social {
   display:flex;
