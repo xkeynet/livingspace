@@ -9,7 +9,7 @@
   --cookieSheetPadBottom: 22px;
   --cookieSheetButtonGap: 8px;
   --cookieSheetButtonHeight: 44px;
-  --cookieSheetBackground: #4431B8;
+  --cookieSheetBackground: #101114;
 
   --cookieSheetNavOffset: calc(
     var(--home-bottom-height, 48px) +
