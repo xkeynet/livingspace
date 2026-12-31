@@ -112,20 +112,6 @@
 
 <body>
   <header class="home-header">
-    <button class="home-control" id="home-search" type="button" aria-label="Vyhledávání" disabled><svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2" class="home-search-icon" aria-hidden="true"
-  stroke-linecap="butt"
-  stroke-linejoin="miter"
->
-  <circle cx="11" cy="11" r="8"/>
-  <path d="M16.657 16.657L21.6065 21.6065"/>
-</svg></button>
     <a class="home-logo" href="/" aria-label="LIVINGSPACE – domů"><img src="/brand/logo/1.svg" alt="LIVINGSPACE"></a>
     <button class="home-control" id="home-menu-toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="home-menu"><svg class="home-menu-glyph" viewBox="0 0 32 24" aria-hidden="true"><path class="menu-line menu-line-top" d="M1 8H31"/><path class="menu-line menu-line-bottom" d="M1 16H31"/></svg></button>
   </header>
@@ -139,7 +125,9 @@
   <main class="home-content" id="home-content" aria-label="Úvodní stránka"></main>
   <nav class="home-bottom" aria-label="Spodní navigace">
     <a class="home-control" href="/" aria-label="Domů" aria-current="page"><img src="/brand/icons/home.svg" alt=""></a>
-    <button class="home-control" type="button" aria-label="Vytvořit příspěvek" disabled><img src="/brand/icons/plus2.svg" alt=""></button>
+    <button class="home-control" id="home-search" type="button" aria-label="Vyhledávání" disabled><img src="/brand/icons/search.svg" alt=""></button>
+    <button class="home-control" id="home-plus" type="button" aria-label="Vytvořit příspěvek" disabled><img src="/brand/icons/plus2.svg" alt=""></button>
+    <button class="home-control" id="home-comments" type="button" aria-label="Okomentovat článek" disabled><img src="/brand/icons/messages.svg" alt=""></button>
     <a class="home-control" href="/user/register/register.html" aria-label="Uživatelský účet"><img src="/brand/icons/user.svg" alt=""></a>
   </nav>
   <div class="cookie-backdrop" id="cookieBackdrop" hidden></div>

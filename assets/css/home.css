@@ -29,15 +29,10 @@
   --logoY:0px;                                       /* POSUN LOGA: - = NAHORU / + = DOLŮ */
 
   /* =========================================================
-     SEARCH — ROZMĚRY, TLOUŠŤKA A POLOHA
+     VÝCHOZÍ VELIKOST IKON
      ========================================================= */
 
   --home-icon-size:24px;                             /* VÝCHOZÍ VELIKOST IKON */
-  --home-search-width:var(--home-icon-size);         /* ŠÍŘKA LUPY */
-  --home-search-height:var(--home-icon-size);        /* VÝŠKA LUPY */
-  --home-search-stroke:2;                            /* TLOUŠŤKA ČÁRY LUPY */
-  --home-search-x:0px;                               /* POSUN LUPY: - = DOLEVA / + = DOPRAVA */
-  --home-search-y:0px;                               /* POSUN LUPY: - = NAHORU / + = DOLŮ */
 
   /* =========================================================
      HAMBURGER — ROZMĚRY, TLOUŠŤKA A POLOHA
@@ -75,6 +70,13 @@
      PLUS — ROZMĚRY A POLOHA
      ========================================================= */
 
+  /* Rozměry v px, kladné X doprava, kladné Y dolů. */
+  --home-search-size:var(--home-bottom-icon-size);
+  --home-search-x:0px;
+  --home-search-y:0px;
+  --home-comments-size:var(--home-bottom-icon-size);
+  --home-comments-x:0px;
+  --home-comments-y:0px;
   --home-nav-plus-width:var(--home-bottom-icon-size);/* ŠÍŘKA IKONY PLUS */
   --home-nav-plus-height:var(--home-bottom-icon-size);/* VÝŠKA IKONY PLUS */
   --home-nav-plus-x:0px;                             /* POSUN PLUS: - = DOLEVA / + = DOPRAVA */
@@ -162,6 +164,7 @@ body {
    ========================================================= */
 
 .home-logo {
+  grid-column:2;
   justify-self:center;
   display:flex;
   align-items:center;
@@ -242,12 +245,7 @@ body {
    SEARCH
    ========================================================= */
 
-#home-search svg {
-  width:var(--home-search-width);
-  height:var(--home-search-height);
-  stroke-width:var(--home-search-stroke);
-  transform:translate(var(--home-search-x),var(--home-search-y));
-}
+
 
 /* =========================================================
    HAMBURGER / ANIMACE
@@ -299,7 +297,7 @@ body {
   bottom:var(--home-bottom-offset);
   height:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
   padding:0 max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom) max(var(--home-bottom-pad-x),env(safe-area-inset-right),env(safe-area-inset-left));
-  grid-template-columns:repeat(3,var(--home-control-box));
+  grid-template-columns:repeat(5,var(--home-control-box));
   justify-content:space-between;
   border-top:1px solid transparent;
 }
@@ -335,7 +333,17 @@ body {
 }
 
 /* PLUS — samostatná velikost a pixelový posun */
-.home-bottom > .home-control:nth-child(2) img {
+#home-search img {
+  width:var(--home-search-size);
+  height:var(--home-search-size);
+  transform:translate(var(--home-search-x),var(--home-search-y));
+}
+#home-comments img {
+  width:var(--home-comments-size);
+  height:var(--home-comments-size);
+  transform:translate(var(--home-comments-x),var(--home-comments-y));
+}
+#home-plus img {
   width:var(--home-nav-plus-width);
   height:var(--home-nav-plus-height);
   transform:translate(var(--home-nav-plus-x), var(--home-nav-plus-y));
