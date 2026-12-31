@@ -364,7 +364,7 @@ body {
   min-height:100vh;
   min-height:100dvh;
   padding-top:calc(var(--home-header-height) + env(safe-area-inset-top));
-  padding-bottom:calc(var(--home-bottom-height) + env(safe-area-inset-bottom));
+
 }
 
 /* =========================================================
@@ -444,3 +444,40 @@ body {
     animation:none;
   }
 }
+
+/* Patička za přehledem i rozbalenými články */
+.home-footer {
+  --social-size:24px;
+  --social-gap:clamp(16px, 6.5vw, 30px);
+  margin-bottom:calc(var(--home-bottom-height) + var(--home-bottom-offset) + env(safe-area-inset-bottom));
+  padding:48px 16px 52px;
+  background:var(--cookieSheetBackground, #101114);
+  color:#fff;
+  text-align:center;
+  font:500 15px/1.45 var(--home-font);
+}
+.home-footer p {margin:0;}
+.home-footer-social {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:var(--social-gap);
+  margin:22px 0 26px;
+}
+.home-footer-social img {
+  width:var(--social-size);
+  height:var(--social-size);
+}
+.home-footer-legal {
+  display:grid;
+  justify-items:center;
+  gap:12px;
+  margin-top:36px;
+  font-size:14px;
+}
+.home-footer-legal > * {
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.home-footer-legal a {padding:12px 8px;margin:-12px 0;}
