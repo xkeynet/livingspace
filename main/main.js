@@ -51,6 +51,9 @@
   };
   try {
     const data = await (await get('/main/articles.json')).json();
+    // Novější články dostávají vyšší číslo bez ohledu na pořadí v JSON.
+    data.articles.sort((a, b) => Number(b.id) - Number(a.id));
+
     for (const item of data.articles) {
       const card = document.createElement('article');
       const figure = document.createElement('figure');
