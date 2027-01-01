@@ -89,7 +89,7 @@
   --home-nav-user-width:var(--home-bottom-icon-size);/* ŠÍŘKA IKONY USER */
   --home-nav-user-height:var(--home-bottom-icon-size);/* VÝŠKA IKONY USER */
   --home-nav-user-x:0px;                             /* POSUN USER: - = DOLEVA / + = DOPRAVA */
-  --home-nav-user-y:0px;                             /* POSUN USER: - = NAHORU / + = DOLŮ */
+  --home-nav-user-y:-1px;                             /* POSUN USER: - = NAHORU / + = DOLŮ */
 
   /* =========================================================
      ROZBALOVACÍ MENU — ROZMĚRY A TYPOGRAFIE
