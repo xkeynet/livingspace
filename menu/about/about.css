@@ -3,7 +3,7 @@
    ========================================================= */
 
 :root {
-  --menuBackground:#FAF9F6;
+  --menuBackground:#FFFFFF;
   --headerBackground:rgba(250,249,246,.90);
   --headerTop:62px; /* VOLNÝ PROSTOR NAD PLOVOUCÍM RÁMEČKEM */
   --headerPadX:14px;
