@@ -33,3 +33,80 @@
 
 /* VIDEO — stejná geometrie jako fotografie, bez ořezu. */
 .ls-reading video {display:block;width:100%;height:auto;border-radius:0;object-fit:contain;}
+
+/* =========================================================
+   REDAKČNÍ BLOK — rozměry v CSS px, společný pro články
+   ========================================================= */
+.ls-editorial {
+  --editorial-rule:3px;
+  --editorial-avatar:82px;
+  --editorial-gap:12px;
+  --editorial-text-size:17px;
+  --editorial-muted:#808080;
+  --editorial-comment-size:16px;
+  --editorial-social-size:24px;
+  --editorial-skizz-width:72px;
+  margin:20px 0 0;
+  border-top:var(--editorial-rule) solid #000;
+  font:400 var(--editorial-text-size)/1.35 var(--article-text-font);
+  color:#000;
+}
+.ls-editorial-author {
+  display:flex;
+  align-items:flex-start;
+  gap:var(--editorial-gap);
+  padding-top:8px;
+}
+.ls-main .ls-editorial-avatar {
+  flex:0 0 var(--editorial-avatar);
+  width:var(--editorial-avatar);
+  height:var(--editorial-avatar);
+  object-fit:cover;
+  border-radius:0;
+}
+.ls-editorial-name {display:block;font-weight:700;}
+.ls-editorial-role {display:block;}
+.ls-editorial-meta {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  color:var(--editorial-muted);
+}
+.ls-editorial-divider {
+  width:1px;
+  height:16px;
+  background:currentColor;
+  flex:none;
+}
+.ls-editorial-comments {display:inline-flex;align-items:center;gap:4px;}
+/* Maska zachovává geometrii SVG, barvu určuje currentColor. */
+.ls-editorial-icon {
+  display:inline-block;
+  flex:none;
+  width:var(--editorial-social-size);
+  height:var(--editorial-social-size);
+  background:currentColor;
+  -webkit-mask:var(--icon) center / contain no-repeat;
+  mask:var(--icon) center / contain no-repeat;
+}
+.ls-editorial-comments .ls-editorial-icon {
+  width:var(--editorial-comment-size);
+  height:var(--editorial-comment-size);
+}
+.ls-editorial-credit {margin:24px 0;color:var(--editorial-muted);}
+.ls-editorial-social {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  border-top:var(--editorial-rule) solid #000;
+  padding-top:8px;
+  color:#000;
+}
+.ls-editorial-social .ls-editorial-divider {color:var(--editorial-muted);height:24px;}
+.ls-editorial-skizz {display:inline-flex;align-items:center;color:inherit;}
+.ls-editorial-skizz .ls-editorial-icon {width:var(--editorial-skizz-width);}
+@media (max-width:350px) {
+  .ls-editorial {--editorial-avatar:68px;--editorial-gap:10px;--editorial-social-size:22px;--editorial-skizz-width:60px;}
+}
