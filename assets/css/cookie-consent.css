@@ -34,7 +34,7 @@ html:has(.cookie-sheet.is-visible:not(.is-closing)) {
   background:var(--cookieSheetBackground) !important;
 }
 body:has(.cookie-sheet.is-visible:not(.is-closing)) {
-  background:#FAF9F6 !important;
+  background:#FFFFFF !important;
 }
 
 
