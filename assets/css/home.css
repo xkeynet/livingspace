@@ -449,6 +449,9 @@ body {
 /* Patička za přehledem i rozbalenými články */
 .home-footer {
   --social-size:24px;
+  --reddit-scale:1.0416666667; /* 25 / 24: velikost Redditu 25 px, bez změny rozestupů. */
+  --social-x:4px; /* Posun sociálních ikon: + doprava, - doleva. */
+  --skizz-x:-4px; /* Posun loga SKIZZ: + doprava, - doleva. */
   --skizz-width:72px; /* Šířka loga v px, výška se dopočítá podle SVG. */
   --social-gap:clamp(16px, 6.5vw, 30px);
   margin-bottom:calc(var(--home-bottom-height) + var(--home-bottom-offset) - var(--home-bottom-inset) + env(safe-area-inset-bottom));
@@ -480,6 +483,14 @@ body {
   width:var(--social-size);
   height:var(--social-size);
 }
+.home-footer-social > img {
+  flex:0 0 var(--social-size);
+  transform:translateX(var(--social-x));
+}
+.home-footer-social > img[alt="Reddit"] {
+  /* Zvětšení kolem středu bez změny šířky položky ve flexboxu. */
+  transform:translateX(var(--social-x)) scale(var(--reddit-scale));
+}
 .home-footer-divider {
   flex:0 0 1px;
   height:var(--social-size);
@@ -497,6 +508,7 @@ body {
 .home-footer-skizz img {
   width:var(--skizz-width);
   height:auto;
+  transform:translateX(var(--skizz-x));
 }
 
 .home-footer-legal {
