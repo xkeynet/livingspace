@@ -451,7 +451,7 @@ body {
   --social-size:24px;
   --reddit-scale:1.0833333333; /* 26 / 24: velikost Redditu 26 px, bez změny rozestupů. */
   --social-x:6px; /* Posun sociálních ikon: + doprava, - doleva. */
-  --skizz-x:-8px; /* Posun loga SKIZZ: + doprava, - doleva. */
+  --skizz-x:-10px; /* Posun loga SKIZZ: + doprava, - doleva. */
   --skizz-width:72px; /* Šířka loga v px, výška se dopočítá podle SVG. */
   --social-gap:clamp(16px, 6.5vw, 30px);
   margin-bottom:calc(var(--home-bottom-height) + var(--home-bottom-offset) - var(--home-bottom-inset) + env(safe-area-inset-bottom));
