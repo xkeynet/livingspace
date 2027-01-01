@@ -449,7 +449,7 @@ body {
 /* Patička za přehledem i rozbalenými články */
 .home-footer {
   --social-size:24px;
-  --reddit-scale:1.0416666667; /* 25 / 24: velikost Redditu 25 px, bez změny rozestupů. */
+  --reddit-scale:1.0833333333; /* 26 / 24: velikost Redditu 26 px, bez změny rozestupů. */
   --social-x:6px; /* Posun sociálních ikon: + doprava, - doleva. */
   --skizz-x:-8px; /* Posun loga SKIZZ: + doprava, - doleva. */
   --skizz-width:72px; /* Šířka loga v px, výška se dopočítá podle SVG. */
