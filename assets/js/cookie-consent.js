@@ -6,7 +6,7 @@
   const sheet = document.getElementById('cookieSheet');
   const backdrop = document.getElementById('cookieBackdrop');
   const theme = document.getElementById('themeColorMeta');
-  const originalTheme = theme?.content || '#FAF9F6';
+  const originalTheme = theme?.content || '#FFFFFF';
   const controls = Array.from(document.querySelectorAll('.home-header,.home-menu,.home-content,.home-bottom'));
   let choice;
   try { choice = localStorage.getItem(KEY); } catch {}
